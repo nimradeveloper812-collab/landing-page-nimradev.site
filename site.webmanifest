@@ -1,12 +1,12 @@
 {
-  "name": "NimraDev Hub — Free Online Web Utilities & Tools",
+  "name": "NimraDev Portfolio",
   "short_name": "NimraDev",
   "description": "Free, privacy-first web utilities: PDFora PDF Suite, Punjab University GPA Calculator, and client-side developer platforms.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#fafcff",
-  "theme_color": "#4f46e5",
+  "background_color": "#fffbf4",
+  "theme_color": "#ff7137",
   "categories": ["utilities", "productivity", "education"],
   "icons": [
     {
