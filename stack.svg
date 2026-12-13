@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480" fill="none">
+<defs>
+ <linearGradient id="glass" x2=".7" y2="1">
+ <stop stop-color="#fff"/><stop offset=".45" stop-color="#dbe9ff" stop-opacity=".78"/><stop offset="1" stop-color="#95baff" stop-opacity=".8"/></linearGradient>
+ <linearGradient id="face" x1="0" y1="0" x2=".9" y2=".8">
+ <stop stop-color="#a1ccff"/><stop offset=".38" stop-color="#588fff"/><stop offset=".8" stop-color="#204df3"/><stop offset="1" stop-color="#376bff"/></linearGradient>
+ <linearGradient id="edge">
+ <stop stop-color="#5587fb"/><stop offset=".04" stop-color="#a5d1ff"/><stop offset=".08" stop-color="#669dff"/><stop offset=".49" stop-color="#284ffb"/><stop offset=".505" stop-color="#9ce1ff"/><stop offset=".535" stop-color="#1736ea"/><stop offset=".93" stop-color="#1833e5"/><stop offset=".98" stop-color="#658aff"/><stop offset="1" stop-color="#2358ff"/></linearGradient>
+ <pattern id="mesh" width="72" height="40" patternUnits="userSpaceOnUse"><path d="M0 0L72 40M72 0L0 40" stroke="#638eff" stroke-width=".7" opacity=".55"/></pattern>
+ <radialGradient id="fade"><stop stop-color="white"/><stop offset="1"/></radialGradient>
+ <mask id="mask"><rect width="560" height="480" fill="url(#fade)"/></mask>
+ <filter id="blur" x="-60%" y="-80%" width="220%" height="280%"><feGaussianBlur stdDeviation="15"/></filter>
+ <path id="plane" d="M-175-12L-23-96Q0-108 23-96L175-12Q196 0 175 12L23 96Q0 108-23 96L-175 12Q-196 0-175-12Z"/>
+ <path id="side" d="M-185.5 0V21Q-185.5 27-175 33L-23 117Q0 129 23 117L175 33Q185.5 27 185.5 21V0L0 80Z"/>
+ <g id="layer"><use href="#side" fill="url(#edge)" opacity=".5"/><use href="#plane" fill="url(#glass)" stroke="#97baff"/><use href="#plane" transform="scale(.98)" stroke="white" stroke-width="2"/><use href="#plane" fill="url(#mesh)" opacity=".5"/></g>
+</defs>
+<rect width="560" height="480" fill="url(#mesh)" mask="url(#mask)"/>
+<g transform="translate(280 316)">
+<use href="#plane" y="40" filter="url(#blur)" fill="#2351dc" opacity=".25"/>
+<use href="#layer"/>
+<use href="#plane" transform="translate(0 -32) scale(.83)" filter="url(#blur)" fill="#1440df" opacity=".5"/>
+<use href="#layer" y="-87"/>
+<use href="#plane" transform="translate(0 -118) scale(.87)" filter="url(#blur)" fill="#1d42f4" opacity=".62"/>
+<g transform="translate(0 -178)">
+<use href="#side" fill="url(#edge)"/>
+<use href="#plane" fill="url(#face)" stroke="#b3e6ff" stroke-width="2"/>
+<use href="#plane" transform="scale(.977)" stroke="#fff" opacity=".4"/>
+<path d="M-43-28L-94 0-43 28M43-28L94 0 43 28M19-43L-19 43" stroke="white" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<path d="M94 138V316M466 138V316M280 261V439" stroke="#3563ee" stroke-dasharray="3 6" opacity=".7"/>
+<g stroke="#6897ff" fill="white" stroke-width="2"><circle cx="94" cy="318" r="4"/><circle cx="466" cy="229" r="4"/><circle cx="280" cy="351" r="4"/></g>
+</svg>

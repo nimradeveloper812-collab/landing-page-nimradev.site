@@ -11,24 +11,27 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
 <header><nav>
 <a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
 <a class="home" href="index.html" aria-current="page">Home</a>
 <a href="#projects">Projects</a>
+<a class="exp" href="#experience">Experience</a>
 <a href="about.html" >About</a>
-<a class="button dark" href="contact.html">Contact <b>↗</b></a>
+<a class="button dark" href="contact.html">Get in touch <b>↗</b></a>
 </nav></header>
-<main>
+<main id="content">
 <section class="hero">
 <div class="intro">
-<div class="label">Nimra &nbsp; / &nbsp; Software Developer</div>
-<h1>Full Stack<br><span>.NET Developer</span></h1>
-<p>I build web applications with ASP.NET Core and SQL Server, and cross-platform mobile apps with .NET MAUI.</p>
-<div class="actions"><a class="button" href="#projects">View projects <b>↓</b></a><div class="social"><a href="https://github.com/nimradeveloper812-collab">GitHub ↗</a><a href="https://linkedin.com/in/nimra-602b68403">LinkedIn ↗</a></div></div>
+<div class="label">Hi, I’m Nimra</div>
+<h1>Full-stack<br><span>.NET developer</span></h1>
+<p>Based in Gujranwala, Pakistan, I build web and mobile applications with C#, ASP.NET Core and .NET MAUI.</p>
+<div class="actions"><a class="button" href="#projects">View projects <b>↓</b></a>
+<a class="button outline" href="Nimra-Resume.pdf" download>Résumé <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg></a></div>
+<div class="social"><a href="https://github.com/nimradeveloper812-collab">GitHub ↗</a><a href="https://linkedin.com/in/nimra-602b68403">LinkedIn ↗</a></div>
 </div>
-<canvas class="form" width="1200" height="1200" aria-hidden="true"></canvas>
-<script src="form.js" defer></script>
+<img class="stack" src="stack.svg" width="560" height="480" alt="">
 </section>
 <section id="projects">
 <h2>Selected projects</h2>
@@ -36,11 +39,11 @@
 <a class="card" target="_blank" rel="noopener noreferrer" href="https://pdfora.nimradev.site/">
 <div class="preview"><img src="project-0.jpg" alt="" width="1280" height="800" ></div>
 <h3>PDFora <b aria-hidden="true">↗</b></h3>
-<p>Merge, split and compress PDFs, or convert documents between formats.</p></a>
+<p>A browser-based PDF workspace for merging files, extracting pages and compressing documents before submission.</p></a>
 <a class="card" target="_blank" rel="noopener noreferrer" href="https://nimradevlabs.nimradev.site/">
 <div class="preview"><img src="project-3.jpg" alt="" width="1280" height="800" ></div>
 <h3>NimraDev Labs <b aria-hidden="true">↗</b></h3>
-<p>Explore web development, AI and custom software services for businesses.</p></a>
+<p>A software studio website that helps businesses compare services and request a consultation.</p></a>
 <a class="card" target="_blank" rel="noopener noreferrer" href="https://www.mbaccessories.store/">
 <div class="preview"><img src="project-4.jpg" alt="" width="1280" height="800" loading="lazy"></div>
 <h3>MB Accessories <b aria-hidden="true">↗</b></h3>
@@ -48,28 +51,28 @@
 <a class="card" target="_blank" rel="noopener noreferrer" href="https://nimlearn.nimradev.site/">
 <div class="preview"><img src="project-2.jpg" alt="" width="1280" height="800" loading="lazy"></div>
 <h3>NimLearn <b aria-hidden="true">↗</b></h3>
-<p>Explore programming concepts with step-by-step guides and practice exercises.</p></a>
+<p>A learning platform with articles on programming, artificial intelligence and computer science.</p></a>
 <a class="card" target="_blank" rel="noopener noreferrer" href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/">
 <div class="preview"><img src="project-1.jpg" alt="" width="1280" height="800" loading="lazy"></div>
 <h3>PU GPA Calculator <b aria-hidden="true">↗</b></h3>
 <p>Estimate your semester GPA and cumulative CGPA using Punjab University’s grading scale.</p></a>
-<div class="enquiry"><h3>Have a project in mind?</h3>
-<p>Tell me about your users and what you’d like to build.</p>
-<a class="button" href="contact.html">Get in touch <b>↗</b></a></div>
-</div>
+<div class="enquiry" id="semester-guide"><div class="label">Project guide</div>
+<h3>How credit hours affect your GPA</h3><p>See how swapping two grades between a theory course and a lab changes a semester average.</p>
+<a href="gpa-guide.html">Read the guide →</a></div>
+</div></section>
+<section id="experience">
+<h2>Experience &amp; education</h2>
+<div class="role"><h3>Decode Labs</h3><div><strong>Full Stack Developer Intern</strong>
+<p>I worked on responsive interfaces, database schemas and asynchronous endpoints for creating, retrieving and updating records.</p></div></div>
+<div class="role"><h3>Developers Hub Corporation</h3><div><strong>Full Stack Developer Intern</strong>
+<p>I joined as a frontend intern and moved into full-stack development. I translated wireframes into responsive pages and tested accessibility across devices.</p></div></div>
+<div class="role"><h3>University of the Punjab</h3><div><strong>BS Computer Science (Honors) · 2023–2027</strong>
+<p>At the Gujranwala campus, I’ve built course enrollment, library management and inventory systems using the Repository and Unit of Work patterns.</p></div></div>
 </section>
-<section class="guide"><h2 id="semester-guide">Planning your semester at Punjab University</h2>
-            <p>If you have a marks sheet, start with the <a href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/">PU GPA and CGPA calculator</a>. Enter each subject once, using the credit hours on your course outline. You can enter a letter grade when you already know it.</p>
-            <h3>Which course affects your GPA more?</h3>
-            <p>Imagine a 3-credit theory course and a 1-credit lab. With a B in theory and an A in the lab, you earn 9 + 4 = 13 weighted points. Divide by 4 credits for a GPA of <strong>3.25</strong>. Swap the grades and you earn 12 + 3 = 15 points, bringing your GPA to <strong>3.75</strong>.</p>
-            <p>That half-point difference comes from the heavier weight of the theory course. To compare possible results, change one grade at a time and restore your actual marks afterwards. The calculator saves your entries in this browser.</p>
-            <h3>When you have previous results</h3>
-            <p>If your transcript already lists a CGPA, use <a href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/#quick-cgpa">Quick CGPA</a> with the credits that contributed to it. Count this semester&#8217;s credits separately so they enter the calculation only once.</p>
-            <p><a href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/pu-grading-scale.html">Check the marks table and target GPA formula</a></p>
-        </section>
+<section class="cta"><div><h2>Let’s work together</h2><p>For development opportunities and project enquiries, send me a message.</p></div><a class="button" href="contact.html">Get in touch <b>↗</b></a></section>
 </main>
 <footer><span>© 2026 NimraDev</span>
 <a href="about.html">About</a><a href="contact.html">Contact</a>
-<a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a></footer>
+<a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

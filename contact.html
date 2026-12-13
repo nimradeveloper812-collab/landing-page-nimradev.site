@@ -11,35 +11,37 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
 <header><nav>
 <a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
 <a class="home" href="index.html" >Home</a>
 <a href="index.html#projects">Projects</a>
+<a class="exp" href="index.html#experience">Experience</a>
 <a href="about.html" >About</a>
-<a class="button dark" href="contact.html">Contact <b>↗</b></a>
+<a class="button dark" href="contact.html">Get in touch <b>↗</b></a>
 </nav></header>
-<main><article><h1>Get in touch</h1>
+<main id="content"><article><h1>Get in touch</h1>
 <p>Have a project in mind or feedback on a tool? Write to <a href="mailto:nimra.developer.8122005@gmail.com">nimra.developer.8122005@gmail.com</a> or draft an email below.</p>
 <form id="contact-form" onsubmit="handleContactSubmit(event)">
                 <div>
                     <div>
                         <label for="user-name">Your Name</label>
-                        <input type="text" id="user-name" required placeholder="Your name" />
+                        <input type="text" id="user-name" autocomplete="name" required placeholder="Your name" />
                     </div>
                     <div>
                         <label for="user-email">Your Email</label>
-                        <input type="email" id="user-email" required placeholder="you@example.com" />
+                        <input type="email" id="user-email" autocomplete="email" required placeholder="you@example.com" />
                     </div>
                 </div>
 
                 <div>
                     <label for="subject-category">Subject / Topic</label>
                     <select id="subject-category">
-                        <option value="general">Friendly Hello / General Note</option>
+                        <option value="general">General enquiry</option>
                         <option value="feedback">Feedback on NimraDev</option>
                         <option value="collaboration">Collaboration / Project Idea</option>
-                        <option value="inquiry">General Question</option>
+                        <option value="opportunity">Job opportunity</option>
                     </select>
                 </div>
 
@@ -67,6 +69,6 @@ function handleContactSubmit(e) {
 </script></article></main>
 <footer><span>© 2026 NimraDev</span>
 <a href="about.html">About</a><a href="contact.html">Contact</a>
-<a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a></footer>
+<a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
