@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How credit hours affect your GPA | NimraDev</title>
-<meta name="description" content="A worked example for Punjab University students calculating GPA and CGPA with credit hours.">
+<meta name="description" content="Swap grades between a theory course and a lab, then see how earlier semesters affect your CGPA.">
 <meta name="google-adsense-account" content="ca-pub-4933513982054789">
 <link rel="canonical" href="https://nimradev.site/gpa-guide.html">
 <link rel="icon" href="favicon.svg">
@@ -17,21 +17,37 @@
 <a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
 <a class="home" href="index.html" >Home</a>
 <a href="index.html#projects">Projects</a>
+<a class="guide-link" href="index.html#guides">Guides</a>
 <a class="exp" href="index.html#experience">Experience</a>
 <a href="about.html">About</a>
 <a class="button dark" href="contact.html">Get in touch <b>↗</b></a>
 </nav></header>
-<main id="content"><article><h1>Planning your semester at Punjab University</h1>
-            <p>If you have a marks sheet, start with the <a href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/">PU GPA and CGPA calculator</a>. Enter each subject once, using the credit hours on your course outline. You can enter a letter grade when you already know it.</p>
-            <h2>Which course affects your GPA more?</h2>
-            <p>Imagine a 3-credit theory course and a 1-credit lab. With a B in theory and an A in the lab, you earn 9 + 4 = 13 weighted points. Divide by 4 credits for a GPA of <strong>3.25</strong>. Swap the grades and you earn 12 + 3 = 15 points, bringing your GPA to <strong>3.75</strong>.</p>
-            <p>That half-point difference comes from the heavier weight of the theory course. To compare possible results, change one grade at a time and restore your actual marks afterwards. The calculator saves your entries in this browser.</p>
-            <h2>When you have previous results</h2>
-            <p>If your transcript already lists a CGPA, use <a href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/#quick-cgpa">Quick CGPA</a> with the credits that contributed to it. Count this semester&#8217;s credits separately so they enter the calculation only once.</p>
-            <p><a href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/pu-grading-scale.html">Check the marks table and target GPA formula</a></p>
-        </article></main>
+<main id="content"><article class="reading">
+<a href="index.html#guides">← All guides</a>
+<h1>How credit hours affect your GPA</h1>
+<p class="byline">By <a href="about.html">Nimra</a> · Updated December 14, 2026</p>
+<p>A B in a three-credit course and an A in a one-credit lab give you a different GPA from an A in theory and a B in the lab. Both results look like an A and a B on paper. The difference comes from the credit hours attached to each grade.</p>
+<h2>Try the same grades in two courses</h2>
+<p>For this example, A is worth 4 points per credit and B is worth 3. Multiply each value by its credits, add the results, then divide by the four credits you attempted.</p>
+<div class="example">
+<div id="pair" aria-live="polite"><strong>Theory B · Lab A</strong><br>(3 × 3 + 1 × 4) ÷ 4 = 3.25 GPA</div>
+<button id="swap" type="button" hidden>Swap grades</button>
+</div>
+<script src="examples.js" defer></script>
+<p>Moving from B to A in theory adds three weighted points. Dropping from A to B in the lab costs one. The net gain is two points over four credits, so the GPA rises from 3.25 to 3.75. Averaging the two letter grades equally would give 3.50 in both cases and miss that difference.</p>
+<h2>Combine semesters with different credit loads</h2>
+<p>Suppose your transcript shows a CGPA of 3.20 over 45 credits. That represents approximately 144 weighted points. This semester you complete another 15 credits at 3.80, adding 57 points. Your new estimate is (144 + 57) ÷ (45 + 15) = <strong>3.35</strong>.</p>
+<p>The simple average of 3.20 and 3.80 is 3.50, but that gives your new 15 credits as much influence as your previous 45. When a result looks unexpectedly high, check the credit counts before changing any grades.</p>
+<h2>Check your inputs</h2>
+<ul><li>Use the credit hours on your course outline. A lab may have its own grade or be included in the theory course.</li><li>In <a href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/#quick-cgpa">Quick CGPA</a>, enter only the credits already included in the earlier CGPA. Keep the new semester separate.</li><li>Use exact accumulated grade points if available. A transcript rounded to two decimals can introduce a small difference.</li></ul>
+<p>Use the <a href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/">full calculator</a> to try your own subjects. It saves entries in your browser. This is an independent planning tool. Check how repeated, withdrawn or ungraded courses count with your department before relying on an estimate.</p>
+<h2>Related guides</h2>
+<p><a href="pdf-guide.html">A page plan for merging assignment PDFs</a></p>
+<p><a href="catalog-pagination.html">How to count and page filtered results in ASP.NET Core</a></p>
+<p>Found an issue? <a href="contact.html">Send a correction</a>.</p>
+</article></main>
 <footer><span>© 2026 NimraDev</span>
-<a href="about.html">About</a><a href="contact.html">Contact</a>
+<a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
 <a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
