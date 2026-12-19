@@ -154,11 +154,8 @@ article .social a:hover{color:#193ba3}
 .details h3{margin:4px 0;line-height:1.4;font-size:26px}
 .details b{display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);width:36px;height:36px}
 .card:hover b{background:var(--blue);color:white}
-.card:last-child .preview{background:linear-gradient(125deg,#e5ebf8,#b7c5df)}
-@media(min-width:761px){
-  .card:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px}
-  .card:last-child .details{padding:0 5%}
-}
+.card:nth-child(5) .preview{background:linear-gradient(125deg,#e5ebf8,#b7c5df)}
+.card:nth-child(6) .preview{background:linear-gradient(125deg,#dbf3ed,#9ed6ce)}
 @media(max-width:840px){
   nav{height:auto;min-height:68px;flex-wrap:wrap;gap:12px;position:relative}
   .menu{display:flex;gap:8px;background:transparent;font-size:14px;padding:0 5px;height:40px}
