@@ -1,0 +1,24 @@
+{
+  "redirects": [
+    {
+      "source": "/guides",
+      "destination": "https://nimradev.site/#guides",
+      "permanent": true
+    },
+    {
+      "source": "/guides/",
+      "destination": "https://nimradev.site/#guides",
+      "permanent": true
+    },
+    {
+      "source": "/guides/index.html",
+      "destination": "https://nimradev.site/#guides",
+      "permanent": true
+    },
+    {
+      "source": "/guides/best-way-to-merge-pdfs.html",
+      "destination": "/pdf-guide.html",
+      "permanent": true
+    }
+  ]
+}
