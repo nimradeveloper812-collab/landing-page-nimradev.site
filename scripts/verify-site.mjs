@@ -64,19 +64,37 @@ assert.equal(reached.size,pages.size,'Unlinked content page')
 console.log('Verified navigation, assets, sitemap and publisher metadata for',pages.size,'pages.')
 
 if (process.argv.includes('--live')) {
-  const get = url => fetch(url,{signal:AbortSignal.timeout(15000),redirect:'manual'})
-  const paths = [...pageList,'ads.txt','robots.txt','sitemap.xml','style.css','navigation.js','examples.js','search-example.js','portfolio-check.js']
+  async function get(url) {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await fetch(url,{signal:AbortSignal.timeout(15000),redirect:'manual'})
+      } catch (error) {
+        if (attempt || (error.cause?.code !== 'UND_ERR_CONNECT_TIMEOUT' && error.name !== 'TimeoutError')) {
+          throw new Error('Could not read ' + url, {cause:error})
+        }
+      }
+    }
+  }
+  const paths = [...pageList,...readdirSync('.').filter(file => /^google[a-f0-9]+\.html$/.test(file)),'ads.txt','robots.txt','sitemap.xml','style.css','navigation.js','examples.js','search-example.js','portfolio-check.js']
   for (const path of paths) {
     const res = await get(pageUrl(path))
     assert.equal(res.status,200,path)
     assert(!/noindex/i.test(res.headers.get('x-robots-tag') || ''),path)
     assert((await res.text()).replace(/\r\n/g,'\n') === text(path),'Deployed content differs for ' + path)
   }
+  for (const file of readdirSync('previews').filter(name=>name.endsWith('.jpg'))) {
+    const path = 'previews/' + file
+    const response = await get(pageUrl(path))
+    assert.equal(response.status,200,path)
+    assert.match(response.headers.get('content-type'),/^image\/jpeg/,path)
+    assert(readFileSync(path).equals(Buffer.from(await response.arrayBuffer())),path)
+  }
   for (const row of JSON.parse(text('vercel.json')).redirects) {
     if (row.has) {
       const host = row.has.find(condition => condition.type === 'host')
       assert.equal(host.value, 'www.nimradev.site')
-      for (const path of ['', 'pdf-guide.html', 'ads.txt']) {
+      const aliases = row.source === '/' ? ['', '?via=home'] : ['pdf-guide.html', 'ads.txt']
+      for (const path of aliases) {
         const alias = await get('https://' + host.value + '/' + path)
         assert([301,308].includes(alias.status), 'www redirect: ' + path)
         assert.equal(new URL(alias.headers.get('location'),root).href,root + path)

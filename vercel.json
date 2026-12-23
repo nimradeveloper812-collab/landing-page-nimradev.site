@@ -26,6 +26,17 @@
       "permanent": true
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.nimradev.site"
+        }
+      ],
+      "destination": "https://nimradev.site/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
