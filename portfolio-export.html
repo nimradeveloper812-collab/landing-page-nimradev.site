@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much space do images add to an HTML portfolio? | NimraDev</title>
+<meta name="description" content="Calculate the size of embedded images, see how Devfolio resizes photos and check a single-file portfolio offline.">
+<meta name="google-adsense-account" content="ca-pub-4933513982054789">
+<link rel="canonical" href="https://nimradev.site/portfolio-export.html">
+<link rel="icon" href="favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header><nav>
+<a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
+<button class="menu" aria-controls="links" aria-expanded="false" hidden>Menu <svg width="18" height="16" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M0 4H18M0 12H18"/></svg></button>
+<div id="links">
+<a class="home" href="index.html" >Home</a>
+<a href="index.html#projects">Projects</a>
+<a class="guide-link" aria-current="true" href="index.html#guides">Guides</a>
+<a class="exp" href="index.html#experience">Experience</a>
+<a href="about.html">About</a>
+</div>
+<a class="button dark" href="contact.html">Get in touch <b>↗</b></a>
+</nav></header>
+<script src="navigation.js"></script>
+<main id="content"><article class="reading">
+<a href="index.html#guides">← All guides</a>
+<h1>How much space do images add to an HTML portfolio?</h1>
+<p class="byline">Devfolio · Project notes by <a href="about.html">Nimra</a> · 23 December 2026</p>
+<p>A portfolio can look small on screen and still be surprisingly large to send. A 320-pixel project thumbnail might be backed by a full camera photo. Resize the thumbnail with CSS and the page looks tidier, but the same image bytes still travel with the file.</p>
+<p><a href="https://devfolio-craft.nimradev.site/">Devfolio</a> lets someone download their portfolio as one HTML file. That makes a useful test possible. Move the file to an empty folder, turn off the network, and open it there. Which parts of the design still appear?</p>
+<h2>What goes into the download</h2>
+<p>The editor takes a copy of the portfolio preview and puts the stylesheet inside the document. It reads the font and image assets, converts them to data URLs and places those strings in the copy. The Code layout also needs its background image. A missing background is easy to overlook if you only check the portrait and project cards.</p>
+<p>This choice makes the visual assets portable. It also means that a photo used twice can take up space twice in the source, even when both copies look identical. A hosted site could instead let several pages share one cached image.</p>
+<h2>Estimate the cost of embedded images</h2>
+<p>Base64 represents each group of three bytes with four text characters. The last group is padded when necessary. A 150 KiB JPEG contains 153,600 bytes and contributes 204,800 characters, or 200 KiB of ASCII text. Six such images add about 1.17 MiB before the rest of the page.</p>
+<div class="example lab" id="budget" hidden>
+<h3>Image size calculator</h3>
+<p>Use the size of each processed JPEG. This example assumes equally sized images. No upload is needed.</p>
+<div class="fields">
+<label>Image copies<input id="copies" type="number" min="1" max="100" step="1" value="6" required></label>
+<label>Size per image (KiB)<input id="kib" type="number" min="1" max="50000" step="1" value="150" required></label>
+</div>
+<output for="copies kib" aria-live="polite"></output>
+<button type="button" class="reset-example">Reset example</button>
+</div>
+<p>For images of different sizes, calculate <code>4 × ceil(bytes ÷ 3)</code> separately for each file, then add the results. The estimate excludes the data URL prefixes, HTML, styles, fonts, CV and any compression applied by a web server.</p>
+<h2>Where a smaller file comes from</h2>
+<p>Devfolio limits the longest side of an uploaded image to 1,300 pixels without enlarging smaller images. A 4,000 × 3,000 photograph becomes 1,300 × 975. The editor draws it onto a white canvas and requests JPEG quality 0.84. That number controls the encoder and does not promise a particular file size.</p>
+<p>That trade-off works differently for a headshot and a screenshot. On a screenshot of a dashboard, the labels may become hard to read. Crop the image around the feature you want to show before importing it. A transparent logo also deserves a check because the white canvas will show through its transparent areas.</p>
+<h2>Test the exported file</h2>
+<ol><li>Export a version with one project image. Record the file size, then add a second project and compare the two exports.</li>
+<li>Open the second file from an empty folder while offline. Check the font, project screenshots and background. Test the narrow layout as well as desktop.</li>
+<li>Reconnect before testing external links. An embedded screenshot can work offline even when the linked project needs a connection.</li></ol>
+<p>If the file is still too large, compare it with an export that omits the attached CV. This isolates a large document from an image problem and can save a round of unnecessary photo edits.</p>
+<script src="examples.js" defer></script>
+<h2>Related reading</h2>
+<p><a href="pdf-guide.html">Plan a PDF merge before you export</a></p>
+<p>Found an issue? <a href="contact.html">Send a correction</a>.</p>
+</article></main>
+<footer><span>© 2026 NimraDev</span>
+<a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nimradev.site/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -32,5 +32,7 @@
   </url>
   <url><loc>https://nimradev.site/gpa-guide.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://nimradev.site/pdf-guide.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://nimradev.site/catalog-pagination.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://nimradev.site/catalog-pagination.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://nimradev.site/portfolio-export.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://nimradev.site/saved-enquiry.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

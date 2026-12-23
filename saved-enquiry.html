@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens to a saved list when prices change? | NimraDev</title>
+<meta name="description" content="Try a price change and a discontinued product to see how MB Accessories rebuilds a saved enquiry from the current catalogue.">
+<meta name="google-adsense-account" content="ca-pub-4933513982054789">
+<link rel="canonical" href="https://nimradev.site/saved-enquiry.html">
+<link rel="icon" href="favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header><nav>
+<a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
+<button class="menu" aria-controls="links" aria-expanded="false" hidden>Menu <svg width="18" height="16" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M0 4H18M0 12H18"/></svg></button>
+<div id="links">
+<a class="home" href="index.html" >Home</a>
+<a href="index.html#projects">Projects</a>
+<a class="guide-link" aria-current="true" href="index.html#guides">Guides</a>
+<a class="exp" href="index.html#experience">Experience</a>
+<a href="about.html">About</a>
+</div>
+<a class="button dark" href="contact.html">Get in touch <b>↗</b></a>
+</nav></header>
+<script src="navigation.js"></script>
+<main id="content"><article class="reading">
+<a href="index.html#guides">← All guides</a>
+<h1>What happens to a saved list when prices change?</h1>
+<p class="byline">MB Accessories · Project notes by <a href="about.html">Nimra</a> · 23 December 2026</p>
+<p>Someone browsing <a href="https://www.mbaccessories.store/">MB Accessories</a> can collect several products and ask the shop about them together. Imagine they save a cable and a charger on Monday, then come back on Friday. The charger price has changed and the cable is no longer listed. What should the enquiry contain?</p>
+<p>The list has two jobs. It remembers which products the shopper chose and it helps them ask about the current catalogue. A saved copy of Monday’s product cards can do the first job but give the wrong answer for the second.</p>
+<h2>Rebuild the list from product IDs</h2>
+<p>The storefront reads saved selections from browser storage. For each saved entry, it looks for the same ID in the current product list. It uses the matching catalogue record and leaves out entries with no match. This preserves selection order while picking up changes to names and prices.</p>
+<pre><code>const restored = savedItems
+  .map(item =&gt; catalogue.find(p =&gt; p.id === item.id))
+  .filter(Boolean)</code></pre>
+<p>A search by name would be fragile. Renaming “USB cable” to “USB-C cable, 1 m” would break the match. An ID can survive that edit, provided the catalogue never reuses it for a different product.</p>
+<h2>Try a catalogue change</h2>
+<p>These are fictional sample products and prices in Pakistani rupees. The saved list contains a cable at Rs 450 and a charger at Rs 1,800. If the cable disappears and the charger rises to Rs 2,100, the refreshed list contains just the charger. The Rs 2,250 sum of the original selections no longer describes the enquiry.</p>
+<div class="example lab" id="restore" hidden>
+<h3>Rebuild a saved enquiry</h3>
+<p>Change today’s catalogue and compare it with Monday’s list. This demo runs on the page and sends nothing to the shop.</p>
+<div class="fields">
+<label>Cable listing<select id="cable"><option value="removed">Removed</option><option value="kept">Listed at Rs 450</option></select></label>
+<label>Charger price (Rs)<input id="price" type="number" min="1" max="99999" step="1" required value="2100"></label>
+</div>
+<output for="cable price" aria-live="polite"></output>
+<button type="button" class="reset-example">Reset example</button>
+</div>
+<h2>What the shopper should see</h2>
+<p>Dropping a missing ID keeps an obsolete item out of the message. It can also leave the shopper wondering whether they ever saved it. The demo adds a change summary to make that trade-off visible. A store could show this summary for one visit, before the shopper copies the enquiry.</p>
+<p>A catalogue match only tells us what is listed. Staff still need to confirm stock and final pricing. The selection is a draft enquiry, so it should never be treated as a reservation or an accepted order.</p>
+<h2>Checks before shipping a saved list</h2>
+<ul><li><strong>Rename one item.</strong> Keep its ID. The restored entry should display the new name in the original position.</li>
+<li><strong>Remove every saved item.</strong> Show an empty list with a route back to the catalogue. Avoid preparing a blank enquiry.</li>
+<li><strong>Filter the catalogue.</strong> Search for chargers only. A saved cable should remain in the enquiry because the full catalogue still contains it.</li>
+<li><strong>Try another browser.</strong> Local storage belongs to the current browser profile and site origin. A list saved on a phone will not automatically appear on a laptop.</li></ul>
+<p>The filtering check catches a subtle mistake. The same empty search result could mean that a product was deleted or that a shopper selected a different category. Only the complete catalogue can tell those cases apart.</p>
+<script src="examples.js" defer></script>
+<h2>Related reading</h2>
+<p><a href="catalog-pagination.html">Count and page filtered catalogue results</a></p>
+<p>Found an issue? <a href="contact.html">Send a correction</a>.</p>
+</article></main>
+<footer><span>© 2026 NimraDev</span>
+<a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

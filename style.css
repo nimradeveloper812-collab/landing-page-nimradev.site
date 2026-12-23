@@ -100,10 +100,22 @@ nav{gap:13px;font-size:13px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){.preview img{transition:none}}
 #guides{border-top:1px solid var(--line);padding:48px 0}
-.guide-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.guide-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .guide-list a{display:flex;flex-direction:column;border-top:2px solid var(--blue);padding-top:18px}
 .guide-list h3{margin:0 0 10px;line-height:1.28}
 .guide-list span{margin-top:auto;padding-top:15px;color:var(--blue);font-weight:600}
+.guide-list a:hover span{text-decoration:underline;text-underline-offset:4px}
+.guide-list.cases{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:36px}
+.cases a{background:#f2f6ff;border:1px solid #d9e4fa;border-radius:14px;padding:26px}
+.cases a:hover{border-color:#87a7fa}
+.cases small{font-weight:600;color:#2851ac;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.cases h3{font-size:clamp(22px,2vw,27px)}
+.lab h3{margin-top:0;line-height:1.25}
+.lab p{font-size:16px;margin-top:10px}
+.lab .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lab output{display:block;white-space:pre-line;padding:14px 18px;border-left:3px solid var(--blue);background:white;color:#122b5d;font:600 16px/1.75 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.lab .reset-example{height:44px;padding:0 16px}
+@media(max-width:760px){.guide-list.cases,.lab .fields{grid-template-columns:1fr}.lab .fields{gap:0}.cases a{padding:20px}}
 .reading h1{font-size:clamp(36px,4vw,54px)}
 .reading li{margin-bottom:12px}
 .byline{font-size:15px}
@@ -200,11 +212,11 @@ article .social a:hover{color:#193ba3}
 .card .preview{aspect-ratio:1.95}
 .project-0 .preview{aspect-ratio:2.12}
 .card .details{padding:0}
-#live .details{padding-bottom:36px}
-#live .card{align-items:start}
-.google{position:absolute;left:43%;bottom:26px;font-weight:600;color:var(--blue);font-size:14px}
-.project-row:last-child .google{bottom:0}
-.google:hover{text-decoration:underline}
+.project-row:has(.project-links) .card{align-items:start}
+.project-links{margin:12px 0 0 43%;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:15px;color:var(--blue);font-weight:600}
+.project-links a{padding:6px 0}
+.project-links .google{font-weight:500;font-size:14px;color:#495a76}
+.project-links a:hover{text-decoration:underline;text-underline-offset:4px}
 .details b{flex:none}
 .voice{display:grid;align-items:center;grid-template-columns:1.5fr 1fr;gap:6%;padding:40px;background:linear-gradient(115deg,#f5f8ff,#e6efff);border:1px solid #d4e2fa;border-radius:16px}
 .voice small{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:#234ebd;font-weight:600}
@@ -246,7 +258,7 @@ article .social a:hover{color:#193ba3}
   .collection h2{font-size:clamp(23px,6.4vw,30px);gap:10px;margin-bottom:22px}
   .collection h2 span::after{display:none}
   .card,.voice{grid-template-columns:1fr;gap:16px}
-  .google{left:0;bottom:22px}
+  .project-links{margin-left:0}
   .project-row{padding:22px 0}
   .capstone,.voice{padding:24px 20px}
   .scope summary{font-size:16px}
