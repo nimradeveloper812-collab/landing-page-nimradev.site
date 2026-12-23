@@ -3,34 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How credit hours affect your GPA | NimraDev</title>
-<meta name="description" content="Swap grades between a theory course and a lab, then see how earlier semesters affect your CGPA.">
+<title>Weighted CGPA Calculator and GPA Formula | NimraDev</title>
+<meta name="description" content="Calculate a new CGPA from past credits and semester GPA on a 4.0 scale. Compare a lab and a theory course to see why credit hours change the result.">
 <meta name="google-adsense-account" content="ca-pub-4933513982054789">
 <link rel="canonical" href="https://nimradev.site/gpa-guide.html">
 <link rel="icon" href="favicon.svg">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="style.css">
+<!-- Search metadata -->
+<meta property="og:site_name" content="NimraDev">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nimradev.site/gpa-guide.html">
+<meta property="og:title" content="Weighted CGPA Calculator and GPA Formula | NimraDev">
+<meta property="og:description" content="Calculate a new CGPA from past credits and semester GPA on a 4.0 scale. Compare a lab and a theory course to see why credit hours change the result.">
+<meta property="og:image" content="https://nimradev.site/previews/gpa-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to calculate GPA and CGPA with credit hours · NimraDev">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://nimradev.site/#website",
+      "name": "NimraDev",
+      "url": "https://nimradev.site/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nimradev.site/gpa-guide.html#page",
+      "url": "https://nimradev.site/gpa-guide.html",
+      "name": "Weighted CGPA Calculator and GPA Formula | NimraDev",
+      "description": "Calculate a new CGPA from past credits and semester GPA on a 4.0 scale. Compare a lab and a theory course to see why credit hours change the result.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://nimradev.site/#website"
+      },
+      "mainEntity": {
+        "@id": "https://nimradev.site/gpa-guide.html#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://nimradev.site/gpa-guide.html#article",
+      "mainEntityOfPage": {
+        "@id": "https://nimradev.site/gpa-guide.html#page"
+      },
+      "headline": "How to calculate GPA and CGPA with credit hours",
+      "description": "Calculate a new CGPA from past credits and semester GPA on a 4.0 scale. Compare a lab and a theory course to see why credit hours change the result.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://nimradev.site/about.html#nimra",
+        "name": "Nimra",
+        "url": "https://nimradev.site/about.html"
+      },
+      "image": "https://nimradev.site/previews/gpa-guide.jpg",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-23",
+      "inLanguage": "en",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
+<!-- End search metadata -->
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
 <header><nav>
-<a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
+<a class="logo" href="/"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
 <button class="menu" aria-controls="links" aria-expanded="false" hidden>Menu <svg width="18" height="16" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M0 4H18M0 12H18"/></svg></button>
 <div id="links">
-<a class="home" href="index.html" >Home</a>
-<a href="index.html#projects">Projects</a>
+<a class="home" href="/" >Home</a>
+<a href="/#projects">Projects</a>
 <a href="portfolio-check.html">HTML checker</a>
-<a class="guide-link" href="index.html#guides">Guides</a>
-<a class="exp" href="index.html#experience">Experience</a>
+<a class="guide-link" href="/#guides">Guides</a>
+<a class="exp" href="/#experience">Experience</a>
 <a href="about.html">About</a>
 </div>
 <a class="button dark" href="contact.html">Get in touch <b>↗</b></a>
 </nav></header>
-<script src="navigation.js"></script>
+<script defer src="navigation.js"></script>
 <main id="content"><article class="reading">
-<a href="index.html#guides">← All guides</a>
-<h1>How credit hours affect your GPA</h1>
-<p class="byline">By <a href="about.html">Nimra</a> · Updated December 14, 2026</p>
+<a href="/#guides">← All guides</a>
+<h1>How to calculate GPA and CGPA with credit hours</h1>
+<p class="byline">By <a href="about.html">Nimra</a> · Updated December 23, 2026</p>
+<p><strong>GPA = total weighted grade points ÷ total counted credits.</strong> To update a CGPA, combine previous and new grade points before dividing. <a href="#weighted">Use the weighted CGPA calculator</a> or try the two-course example below.</p>
 <p>A B in a three-credit course and an A in a one-credit lab give you a different GPA from an A in theory and a B in the lab. Both results look like an A and a B on paper. The difference comes from the credit hours attached to each grade.</p>
 <h2>Try the same grades in two courses</h2>
 <p>For this example, A is worth 4 points per credit and B is worth 3. Multiply each value by its credits, add the results, then divide by the four credits you attempted.</p>
@@ -40,19 +101,33 @@
 </div>
 <script src="examples.js" defer></script>
 <p>Moving from B to A in theory adds three weighted points. Dropping from A to B in the lab costs one. The net gain is two points over four credits, so the GPA rises from 3.25 to 3.75. Averaging the two letter grades equally would give 3.50 in both cases and miss that difference.</p>
-<h2>Combine semesters with different credit loads</h2>
+<h2>Calculate your CGPA after this semester</h2>
+<p>Multiply each GPA by its counted credits, add the two totals and divide by the combined credits. The calculator uses a 4.00 scale. Enter zero previous credits if this is your first semester.</p>
+<div class="example lab" id="weighted" hidden>
+<h3>Weighted CGPA calculator</h3>
+<div class="fields">
+<label>Previous CGPA<input type="number" step="0.01" min="0" max="4" value="3.20" required inputmode="decimal"></label>
+<label>Previous credits<input type="number" step="0.5" min="0" max="999" value="45" required inputmode="decimal"></label>
+<label>Semester GPA<input type="number" step="0.01" min="0" max="4" value="3.80" required inputmode="decimal"></label>
+<label>Semester credits<input type="number" step="0.5" min="0.5" max="999" value="15" required inputmode="decimal"></label>
+</div>
+<output aria-live="polite"></output>
+<button type="button" class="reset-example">Reset example</button>
+</div>
+<p>Try changing the new semester from 15 credits to 10 without changing your grades. Your estimate falls from 3.35 to 3.31 because the stronger semester carries less weight. A small change can matter when you are close to a cutoff. Use the unrounded points from your transcript for the most reliable estimate.</p>
+<h2>Worked example with different credit loads</h2>
 <p>Suppose your transcript shows a CGPA of 3.20 over 45 credits. That represents approximately 144 weighted points. This semester you complete another 15 credits at 3.80, adding 57 points. Your new estimate is (144 + 57) ÷ (45 + 15) = <strong>3.35</strong>.</p>
 <p>The simple average of 3.20 and 3.80 is 3.50, but that gives your new 15 credits as much influence as your previous 45. When a result looks unexpectedly high, check the credit counts before changing any grades.</p>
 <h2>Check your inputs</h2>
 <ul><li>Use the credit hours on your course outline. A lab may have its own grade or be included in the theory course.</li><li>In <a href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/#quick-cgpa">Quick CGPA</a>, enter only the credits already included in the earlier CGPA. Keep the new semester separate.</li><li>Use exact accumulated grade points if available. A transcript rounded to two decimals can introduce a small difference.</li></ul>
 <p>Use the <a href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/">full calculator</a> to try your own subjects. It saves entries in your browser. This is an independent planning tool. Check how repeated, withdrawn or ungraded courses count with your department before relying on an estimate.</p>
 <h2>Related guides</h2>
-<p><a href="pdf-guide.html">A page plan for merging assignment PDFs</a></p>
-<p><a href="catalog-pagination.html">How to count and page filtered results in ASP.NET Core</a></p>
+<p><a href="pdf-guide.html">Plan the page order of an assignment PDF</a></p>
+<p><a href="portfolio-check.html">Check a student portfolio before applying for internships</a></p>
 <p>Found an issue? <a href="contact.html">Send a correction</a>.</p>
 </article></main>
 <footer><span>© 2026 NimraDev</span>
-<a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+<a href="/#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
 <a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

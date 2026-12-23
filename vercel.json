@@ -19,6 +19,22 @@
       "source": "/guides/best-way-to-merge-pdfs.html",
       "destination": "/pdf-guide.html",
       "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "https://nimradev.site/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.nimradev.site"
+        }
+      ],
+      "destination": "https://nimradev.site/:path*",
+      "permanent": true
     }
   ]
 }

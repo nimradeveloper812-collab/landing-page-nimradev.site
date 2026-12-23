@@ -33,6 +33,37 @@ if (planner) {
   planner.hidden = false
   planner.addEventListener('input', updateMap)
   updateMap()
+  const lookup = document.getElementById('page-lookup')
+  function locatePage() {
+    const label = ['Cover', 'Report', 'Appendix']
+    const source = document.getElementById('origin').value
+    const position = document.getElementById('position')
+    const page = position.valueAsNumber
+    if (!fields.every(field => field.validity.valid)) return 'Correct the page counts in the map above.'
+    if (!position.validity.valid) return 'Enter a positive whole number up to 29,997.'
+    const counts = fields.map(field => field.valueAsNumber)
+    const total = counts.reduce((sum, count) => sum + count, 0)
+    if (source === 'merged') {
+      if (page > total) return 'The merged PDF ends at page ' + total + '.'
+      let offset = 0
+      for (let i = 0; i < counts.length; i++) {
+        if (page <= offset + counts[i]) return label[i] + ' · page ' + (page - offset) + ' of ' + counts[i]
+        offset += counts[i]
+      }
+    }
+    const index = Number(source)
+    if (!counts[index]) return label[index] + ' is not included in this map.'
+    if (page > counts[index]) return label[index] + ' ends at page ' + counts[index] + '.'
+    const before = counts.slice(0, index).reduce((sum, count) => sum + count, 0)
+    return 'Merged PDF · page ' + (page + before) + ' of ' + total
+  }
+  function updateLookup() {
+    lookup.querySelector('output').textContent = locatePage()
+  }
+  lookup.hidden = false
+  lookup.addEventListener('input', updateLookup)
+  planner.addEventListener('input', updateLookup)
+  updateLookup()
 }
 
 function bindExample(id, render) {
@@ -44,7 +75,9 @@ function bindExample(id, render) {
   function update() {
     const invalid = fields.find(field => !field.validity.valid)
     if (invalid) {
-      result.textContent = 'Enter a whole number from ' + invalid.min + ' to ' + invalid.max + '.'
+      result.textContent = invalid.step === '1'
+        ? 'Enter a whole number from ' + invalid.min + ' to ' + invalid.max + '.'
+        : 'Enter ' + invalid.parentElement.textContent.trim() + ' from ' + invalid.min + ' to ' + invalid.max + ' in steps of ' + invalid.step + '.'
       return
     }
     result.textContent = render(...fields.map(field =>
@@ -93,4 +126,13 @@ bindExample('paging', (matches, requested) => {
   const range = offset + 1 === last ? 'Item ' + last : 'Items ' + (offset + 1) + '–' + last
   return (page !== requested ? 'Page ' + requested + ' is outside the results. Showing the last page.\n' : '') +
     'Page ' + page + ' of ' + pages + ' · Skip ' + offset + ' rows\n' + range + ' of ' + matches
+})
+
+bindExample('weighted', (previous, earned, term, credits) => {
+  // GPA in hundredths and credits in half units keep midpoint rounding exact.
+  const points = Math.round(previous * 100) * (earned * 2) + Math.round(term * 100) * (credits * 2)
+  const total = earned + credits
+  const estimate = Math.round(points / (total * 2)) / 100
+  const calculation = (points / 200).toFixed(3).replace(/0$/, '') + ' weighted points ÷ ' + total + ' credits'
+  return 'Estimated CGPA · ' + estimate.toFixed(2) + ' / 4.00\n' + calculation
 })

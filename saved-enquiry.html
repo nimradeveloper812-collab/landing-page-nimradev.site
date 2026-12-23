@@ -3,33 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What happens to a saved list when prices change? | NimraDev</title>
-<meta name="description" content="Try a price change and a discontinued product to see how MB Accessories rebuilds a saved enquiry from the current catalogue.">
+<title>How to Refresh a Saved Shopping List in JavaScript | NimraDev</title>
+<meta name="description" content="See how a JavaScript catalogue handles price changes and removed products. Test a saved enquiry with sample prices and compare the results.">
 <meta name="google-adsense-account" content="ca-pub-4933513982054789">
 <link rel="canonical" href="https://nimradev.site/saved-enquiry.html">
 <link rel="icon" href="favicon.svg">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="style.css">
+<!-- Search metadata -->
+<meta property="og:site_name" content="NimraDev">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nimradev.site/saved-enquiry.html">
+<meta property="og:title" content="How to Refresh a Saved Shopping List in JavaScript | NimraDev">
+<meta property="og:description" content="See how a JavaScript catalogue handles price changes and removed products. Test a saved enquiry with sample prices and compare the results.">
+<meta property="og:image" content="https://nimradev.site/previews/saved-enquiry.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to update a saved shopping list when prices change · NimraDev">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://nimradev.site/#website",
+      "name": "NimraDev",
+      "url": "https://nimradev.site/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nimradev.site/saved-enquiry.html#page",
+      "url": "https://nimradev.site/saved-enquiry.html",
+      "name": "How to Refresh a Saved Shopping List in JavaScript | NimraDev",
+      "description": "See how a JavaScript catalogue handles price changes and removed products. Test a saved enquiry with sample prices and compare the results.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://nimradev.site/#website"
+      },
+      "mainEntity": {
+        "@id": "https://nimradev.site/saved-enquiry.html#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://nimradev.site/saved-enquiry.html#article",
+      "mainEntityOfPage": {
+        "@id": "https://nimradev.site/saved-enquiry.html#page"
+      },
+      "headline": "How to update a saved shopping list when prices change",
+      "description": "See how a JavaScript catalogue handles price changes and removed products. Test a saved enquiry with sample prices and compare the results.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://nimradev.site/about.html#nimra",
+        "name": "Nimra",
+        "url": "https://nimradev.site/about.html"
+      },
+      "image": "https://nimradev.site/previews/saved-enquiry.jpg",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "en",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
+<!-- End search metadata -->
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
 <header><nav>
-<a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
+<a class="logo" href="/"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
 <button class="menu" aria-controls="links" aria-expanded="false" hidden>Menu <svg width="18" height="16" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M0 4H18M0 12H18"/></svg></button>
 <div id="links">
-<a class="home" href="index.html" >Home</a>
-<a href="index.html#projects">Projects</a>
+<a class="home" href="/" >Home</a>
+<a href="/#projects">Projects</a>
 <a href="portfolio-check.html">HTML checker</a>
-<a class="guide-link" aria-current="true" href="index.html#guides">Guides</a>
-<a class="exp" href="index.html#experience">Experience</a>
+<a class="guide-link" aria-current="true" href="/#guides">Guides</a>
+<a class="exp" href="/#experience">Experience</a>
 <a href="about.html">About</a>
 </div>
 <a class="button dark" href="contact.html">Get in touch <b>↗</b></a>
 </nav></header>
-<script src="navigation.js"></script>
+<script defer src="navigation.js"></script>
 <main id="content"><article class="reading">
-<a href="index.html#guides">← All guides</a>
-<h1>What happens to a saved list when prices change?</h1>
+<a href="/#guides">← All guides</a>
+<h1>How to update a saved shopping list when prices change</h1>
 <p class="byline">MB Accessories · Project notes by <a href="about.html">Nimra</a> · 23 December 2026</p>
 <p>Someone browsing <a href="https://www.mbaccessories.store/">MB Accessories</a> can collect several products and ask the shop about them together. Imagine they save a cable and a charger on Monday, then come back on Friday. The charger price has changed and the cable is no longer listed. What should the enquiry contain?</p>
 <p>The list has two jobs. It remembers which products the shopper chose and it helps them ask about the current catalogue. A saved copy of Monday’s product cards can do the first job but give the wrong answer for the second.</p>
@@ -61,12 +121,13 @@
 <li><strong>Try another browser.</strong> Local storage belongs to the current browser profile and site origin. A list saved on a phone will not automatically appear on a laptop.</li></ul>
 <p>The filtering check catches a subtle mistake. The same empty search result could mean that a product was deleted or that a shopper selected a different category. Only the complete catalogue can tell those cases apart.</p>
 <script src="examples.js" defer></script>
-<h2>Related reading</h2>
-<p><a href="catalog-pagination.html">Count and page filtered catalogue results</a></p>
+<h2>Related guides</h2>
+<p><a href="catalog-pagination.html">Handle pagination when the catalogue shrinks</a></p>
+<p><a href="article-search.html">Test search filters with partial words</a></p>
 <p>Found an issue? <a href="contact.html">Send a correction</a>.</p>
 </article></main>
 <footer><span>© 2026 NimraDev</span>
-<a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+<a href="/#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
 <a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

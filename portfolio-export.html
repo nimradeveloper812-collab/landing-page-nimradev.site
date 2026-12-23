@@ -3,35 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How much space do images add to an HTML portfolio? | NimraDev</title>
-<meta name="description" content="Calculate the size of embedded images, see how Devfolio resizes photos and check a single-file portfolio offline.">
+<title>Base64 Image Size Calculator for HTML Exports | NimraDev</title>
+<meta name="description" content="Estimate how much space embedded images add to an HTML file. See the Base64 formula, compare sizes and test whether your portfolio works offline.">
 <meta name="google-adsense-account" content="ca-pub-4933513982054789">
 <link rel="canonical" href="https://nimradev.site/portfolio-export.html">
 <link rel="icon" href="favicon.svg">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="style.css">
+<!-- Search metadata -->
+<meta property="og:site_name" content="NimraDev">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nimradev.site/portfolio-export.html">
+<meta property="og:title" content="Base64 Image Size Calculator for HTML Exports | NimraDev">
+<meta property="og:description" content="Estimate how much space embedded images add to an HTML file. See the Base64 formula, compare sizes and test whether your portfolio works offline.">
+<meta property="og:image" content="https://nimradev.site/previews/portfolio-export.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Base64 image size calculator for HTML portfolios · NimraDev">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://nimradev.site/#website",
+      "name": "NimraDev",
+      "url": "https://nimradev.site/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nimradev.site/portfolio-export.html#page",
+      "url": "https://nimradev.site/portfolio-export.html",
+      "name": "Base64 Image Size Calculator for HTML Exports | NimraDev",
+      "description": "Estimate how much space embedded images add to an HTML file. See the Base64 formula, compare sizes and test whether your portfolio works offline.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://nimradev.site/#website"
+      },
+      "mainEntity": {
+        "@id": "https://nimradev.site/portfolio-export.html#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://nimradev.site/portfolio-export.html#article",
+      "mainEntityOfPage": {
+        "@id": "https://nimradev.site/portfolio-export.html#page"
+      },
+      "headline": "Base64 image size calculator for HTML portfolios",
+      "description": "Estimate how much space embedded images add to an HTML file. See the Base64 formula, compare sizes and test whether your portfolio works offline.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://nimradev.site/about.html#nimra",
+        "name": "Nimra",
+        "url": "https://nimradev.site/about.html"
+      },
+      "image": "https://nimradev.site/previews/portfolio-export.jpg",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "en",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
+<!-- End search metadata -->
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
 <header><nav>
-<a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
+<a class="logo" href="/"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
 <button class="menu" aria-controls="links" aria-expanded="false" hidden>Menu <svg width="18" height="16" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M0 4H18M0 12H18"/></svg></button>
 <div id="links">
-<a class="home" href="index.html" >Home</a>
-<a href="index.html#projects">Projects</a>
+<a class="home" href="/" >Home</a>
+<a href="/#projects">Projects</a>
 <a href="portfolio-check.html">HTML checker</a>
-<a class="guide-link" aria-current="true" href="index.html#guides">Guides</a>
-<a class="exp" href="index.html#experience">Experience</a>
+<a class="guide-link" aria-current="true" href="/#guides">Guides</a>
+<a class="exp" href="/#experience">Experience</a>
 <a href="about.html">About</a>
 </div>
 <a class="button dark" href="contact.html">Get in touch <b>↗</b></a>
 </nav></header>
-<script src="navigation.js"></script>
+<script defer src="navigation.js"></script>
 <main id="content"><article class="reading">
-<a href="index.html#guides">← All guides</a>
-<h1>How much space do images add to an HTML portfolio?</h1>
+<a href="/#guides">← All guides</a>
+<h1>Base64 image size calculator for HTML portfolios</h1>
 <p class="byline">Devfolio · Project notes by <a href="about.html">Nimra</a> · 23 December 2026</p>
-<p>A portfolio can look small on screen and still be surprisingly large to send. A 320-pixel project thumbnail might be backed by a full camera photo. Resize the thumbnail with CSS and the page looks tidier, but the same image bytes still travel with the file.</p>
+<p>Embedding a JPEG in HTML with Base64 adds roughly one third to the size of the image data. A portfolio can look small on screen and still be surprisingly large to send. A 320-pixel project thumbnail might be backed by a full camera photo. Resize the thumbnail with CSS and the page looks tidier, but the same image bytes still travel with the file.</p>
 <p><a href="https://devfolio-craft.nimradev.site/">Devfolio</a> lets someone download their portfolio as one HTML file. That makes a useful test possible. Move the file to an empty folder, turn off the network, and open it there. Which parts of the design still appear?</p>
 <h2>What goes into the download</h2>
 <p>The editor takes a copy of the portfolio preview and puts the stylesheet inside the document. It reads the font and image assets, converts them to data URLs and places those strings in the copy. The Code layout also needs its background image. A missing background is easy to overlook if you only check the portrait and project cards.</p>
@@ -59,12 +119,13 @@
 <li>Reconnect before testing external links. An embedded screenshot can work offline even when the linked project needs a connection.</li></ol>
 <p>If the file is still too large, compare it with an export that omits the attached CV. This isolates a large document from an image problem and can save a round of unnecessary photo edits.</p>
 <script src="examples.js" defer></script>
-<h2>Related reading</h2>
-<p><a href="pdf-guide.html">Plan a PDF merge before you export</a></p>
+<h2>Related guides</h2>
+<p><a href="portfolio-check.html">Test the links and image descriptions in your HTML export</a></p>
+<p><a href="pdf-guide.html">Check page numbers in a combined CV and project appendix</a></p>
 <p>Found an issue? <a href="contact.html">Send a correction</a>.</p>
 </article></main>
 <footer><span>© 2026 NimraDev</span>
-<a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+<a href="/#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
 <a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

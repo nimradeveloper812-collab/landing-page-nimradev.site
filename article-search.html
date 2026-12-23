@@ -3,35 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Why an article search for graph finds photography | NimraDev</title>
-<meta name="description" content="Compare substring and whole-word search in a working NimLearn example. Try reversed terms, partial words and tags across three sample articles.">
+<title>JavaScript Search: Substring vs Whole Word | NimraDev</title>
+<meta name="description" content="Test substring and whole-word search on three sample articles. Compare titles, tags and reversed word order, then see how the JavaScript matches work.">
 <meta name="google-adsense-account" content="ca-pub-4933513982054789">
 <link rel="canonical" href="https://nimradev.site/article-search.html">
 <link rel="icon" href="favicon.svg">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="style.css">
+<!-- Search metadata -->
+<meta property="og:site_name" content="NimraDev">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nimradev.site/article-search.html">
+<meta property="og:title" content="JavaScript Search: Substring vs Whole Word | NimraDev">
+<meta property="og:description" content="Test substring and whole-word search on three sample articles. Compare titles, tags and reversed word order, then see how the JavaScript matches work.">
+<meta property="og:image" content="https://nimradev.site/previews/article-search.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Substring vs whole-word search in JavaScript · NimraDev">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://nimradev.site/#website",
+      "name": "NimraDev",
+      "url": "https://nimradev.site/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nimradev.site/article-search.html#page",
+      "url": "https://nimradev.site/article-search.html",
+      "name": "JavaScript Search: Substring vs Whole Word | NimraDev",
+      "description": "Test substring and whole-word search on three sample articles. Compare titles, tags and reversed word order, then see how the JavaScript matches work.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://nimradev.site/#website"
+      },
+      "mainEntity": {
+        "@id": "https://nimradev.site/article-search.html#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://nimradev.site/article-search.html#article",
+      "mainEntityOfPage": {
+        "@id": "https://nimradev.site/article-search.html#page"
+      },
+      "headline": "Substring vs whole-word search in JavaScript",
+      "description": "Test substring and whole-word search on three sample articles. Compare titles, tags and reversed word order, then see how the JavaScript matches work.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://nimradev.site/about.html#nimra",
+        "name": "Nimra",
+        "url": "https://nimradev.site/about.html"
+      },
+      "image": "https://nimradev.site/previews/article-search.jpg",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "en",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
+<!-- End search metadata -->
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
 <header><nav>
-<a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
+<a class="logo" href="/"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
 <button class="menu" aria-controls="links" aria-expanded="false" hidden>Menu <svg width="18" height="16" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M0 4H18M0 12H18"/></svg></button>
 <div id="links">
-<a class="home" href="index.html" >Home</a>
-<a href="index.html#projects">Projects</a>
+<a class="home" href="/" >Home</a>
+<a href="/#projects">Projects</a>
 <a href="portfolio-check.html">HTML checker</a>
-<a class="guide-link" aria-current="true" href="index.html#guides">Guides</a>
-<a class="exp" href="index.html#experience">Experience</a>
+<a class="guide-link" aria-current="true" href="/#guides">Guides</a>
+<a class="exp" href="/#experience">Experience</a>
 <a href="about.html">About</a>
 </div>
 <a class="button dark" href="contact.html">Get in touch <b>↗</b></a>
 </nav></header>
-<script src="navigation.js"></script>
+<script defer src="navigation.js"></script>
 <main id="content"><article class="reading">
-<a href="index.html#guides">← All guides</a>
-<h1>Why does a search for “graph” find photography?</h1>
+<a href="/#guides">← All guides</a>
+<h1>Substring vs whole-word search in JavaScript</h1>
 <p class="byline">NimLearn · Project notes by <a href="about.html">Nimra</a> · 23 December 2026</p>
-<p>A student types “graph” into the search box on a learning site. The first result explains a graph data structure. The second is about photography. Both contain the same five letters. Only one is likely to help with a programming assignment.</p>
+<p>Why does a search for “graph” find photography? A student types “graph” into the search box on a learning site. The first result explains a graph data structure. The second is about photography. Both contain the same five letters. Only one is likely to help with a programming assignment.</p>
 <p>This example comes from a design choice in <a href="https://nimlearn.nimradev.site/">NimLearn</a>. Its article search trims the query, ignores case and looks for a continuous string in a title, excerpt, category or individual tag. It can find part of a word quickly, but it has no way to know what the student meant.</p>
 <h2>Compare two search rules</h2>
 <p>Try <strong>graph</strong>, <strong>graph paths</strong> and <strong>paths graph</strong> below. The exercise uses three sample articles. The first set of results follows the NimLearn rule. The second tries a different approach by checking for each word separately across the same fields.</p>
@@ -64,12 +124,13 @@ const match = phrase.length &gt; 0 &amp;&amp; fields.some(field =&gt;
 <p>A student partway through typing “photo” benefits from finding “photography” immediately. The all-words rule misses it. On the other hand, someone pasting keywords from an assignment may expect “paths graph” and “graph paths” to return the same materials.</p>
 <p>The comparison here splits text at punctuation and spaces. A programming library needs extra care with terms like C# and C++. Removing those symbols would make both look like C. Before replacing the search rule, build a small test list with partial words, language names, reversed terms, whitespace and a query with no results.</p>
 <script src="search-example.js" defer></script>
-<h2>Related reading</h2>
-<p><a href="catalog-pagination.html">Count and page filtered catalogue results</a></p>
+<h2>Related guides</h2>
+<p><a href="catalog-pagination.html">Count and paginate search results in EF Core</a></p>
+<p><a href="saved-enquiry.html">Keep saved products when a catalogue filter changes</a></p>
 <p>Found an issue? <a href="contact.html">Send a correction</a>.</p>
 </article></main>
 <footer><span>© 2026 NimraDev</span>
-<a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+<a href="/#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
 <a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

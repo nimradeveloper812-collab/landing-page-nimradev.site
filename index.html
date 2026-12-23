@@ -3,21 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nimra — Full Stack .NET Developer | NimraDev</title>
-<meta name="description" content="Check a portfolio HTML file on your device, try interactive web development guides, and explore Nimra’s .NET projects.">
+<title>NimraDev | .NET Developer Portfolio &amp; Free Web Tools</title>
+<meta name="description" content="Explore Nimra’s web and mobile projects, check a portfolio for broken HTML links, and try hands-on guides to GPA, PDF merging and ASP.NET Core.">
 <meta name="google-adsense-account" content="ca-pub-4933513982054789">
 <link rel="canonical" href="https://nimradev.site/">
 <link rel="icon" href="favicon.svg">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="style.css">
+<!-- Search metadata -->
+<meta property="og:site_name" content="NimraDev">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nimradev.site/">
+<meta property="og:title" content="NimraDev | .NET Developer Portfolio &amp; Free Web Tools">
+<meta property="og:description" content="Explore Nimra’s web and mobile projects, check a portfolio for broken HTML links, and try hands-on guides to GPA, PDF merging and ASP.NET Core.">
+<meta property="og:image" content="https://nimradev.site/previews/index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Full-stack .NET developer · NimraDev">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://nimradev.site/#website",
+      "name": "NimraDev",
+      "url": "https://nimradev.site/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nimradev.site/#page",
+      "url": "https://nimradev.site/",
+      "name": "NimraDev | .NET Developer Portfolio & Free Web Tools",
+      "description": "Explore Nimra’s web and mobile projects, check a portfolio for broken HTML links, and try hands-on guides to GPA, PDF merging and ASP.NET Core.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://nimradev.site/#website"
+      },
+      "about": {
+        "@type": "Person",
+        "@id": "https://nimradev.site/about.html#nimra",
+        "name": "Nimra",
+        "url": "https://nimradev.site/about.html"
+      }
+    }
+  ]
+}
+</script>
+<!-- End search metadata -->
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
 <header><nav>
-<a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
+<a class="logo" href="/"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
 <button class="menu" aria-controls="links" aria-expanded="false" hidden>Menu <svg width="18" height="16" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M0 4H18M0 12H18"/></svg></button>
 <div id="links">
-<a class="home" href="index.html" aria-current="page">Home</a>
+<a class="home" href="/" aria-current="page">Home</a>
 <a href="#projects">Projects</a>
 <a href="portfolio-check.html">HTML checker</a>
 <a class="guide-link" href="#guides">Guides</a>
@@ -31,7 +74,7 @@
 <section class="hero">
 <div class="intro">
 <div class="label">Nimra · Gujranwala, Pakistan</div>
-<h1>Full-stack<br><span>.NET developer</span></h1>
+<h1>Full-stack <br><span>.NET developer</span></h1>
 <p>I build web and mobile apps with C#, ASP.NET Core and .NET MAUI. Explore the tools and decisions behind my projects.</p>
 <div class="actions"><a class="button" href="#projects">View projects <b>↓</b></a>
 <a class="button outline" href="#guides">Explore guides <b aria-hidden="true">↓</b></a></div>
@@ -41,7 +84,7 @@
 <div class="hero-tool">
 <div class="tool-top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5Zm0 0v6h5M8 14l3 3 5-6"/></svg>Free developer tool</div>
 <h2>Portfolio HTML checker</h2>
-<p>Find broken section links and file paths before you share your portfolio. Your HTML stays on your device.</p>
+<p>Find broken section links and file paths before you share your portfolio. Paste code or select a file. Your HTML stays on your device.</p>
 <div class="code-sample" aria-hidden="true"><code>&lt;a href=<em>"#work"</em>&gt;Work&lt;/a&gt;</code><code>&lt;section id=<strong>"projects"</strong>&gt;</code>
 <span>Different names. This link misses its section.</span></div>
 <div class="tool-links"><a class="button" href="portfolio-check.html">Check my HTML <b aria-hidden="true">→</b></a><a href="portfolio-check.html#sample">See an example</a></div>
@@ -52,12 +95,12 @@
 <div class="guide-list cases">
 <a href="article-search.html"><small>NimLearn · Case study</small><h3>Why does a search for “graph” find photography?</h3><p>Compare partial text with whole words. Try switching the order of two words to see which results disappear.</p><span>Try the search →</span></a>
 <a href="portfolio-export.html"><small>Devfolio · Case study</small><h3>How much space do images add to an HTML portfolio?</h3><p>Calculate the size of embedded images, see how Devfolio resizes photos and check a single-file portfolio offline.</p><span>Try the example →</span></a>
-<a href="saved-enquiry.html"><small>MB Accessories · Case study</small><h3>What happens to a saved list when prices change?</h3><p>Try a price change and a discontinued product to see how MB Accessories rebuilds a saved enquiry from the current catalogue.</p><span>Try the example →</span></a>
+<a href="saved-enquiry.html"><small>MB Accessories · Case study</small><h3>What happens to a saved shopping list when prices change?</h3><p>Try a price change and a discontinued product to see how MB Accessories rebuilds a saved enquiry from the current catalogue.</p><span>Try the example →</span></a>
 </div>
 <div class="guide-list">
-<a id="semester-guide" href="gpa-guide.html"><h3>How credit hours affect your GPA</h3><p>Swap grades between a theory course and a lab, then see how earlier semesters affect your CGPA.</p><span>Read guide →</span></a>
-<a href="pdf-guide.html"><h3>A page plan for merging assignment PDFs</h3><p>Build a page map before you merge a cover sheet, report and appendix. Check the finished file against the plan.</p><span>Read guide →</span></a>
-<a href="catalog-pagination.html"><h3>How to count and page filtered results in ASP.NET Core</h3><p>Change the number of matching products and test what happens to an old bookmark when the last page disappears.</p><span>Read guide →</span></a>
+<a id="semester-guide" href="gpa-guide.html"><h3>How to calculate GPA and CGPA with credit hours</h3><p>Swap lab and theory grades, then enter your semester GPA and credits in the weighted CGPA calculator.</p><span>Read guide →</span></a>
+<a href="pdf-guide.html"><h3>PDF page number calculator for merged files</h3><p>Map a cover, report and appendix. Convert page numbers in both directions without uploading a PDF.</p><span>Read guide →</span></a>
+<a href="catalog-pagination.html"><h3>Filtered pagination in ASP.NET Core with EF Core</h3><p>Change the number of matching products and test what happens to an old bookmark when the last page disappears.</p><span>Read guide →</span></a>
 </div>
 </section>
 <div id="projects">
@@ -175,7 +218,7 @@
 <section class="cta"><div><h2>Let’s work together</h2><p>For development opportunities and project enquiries, send me a message.</p></div><a class="button" href="contact.html">Get in touch <b>↗</b></a></section>
 </main>
 <footer><span>© 2026 NimraDev</span>
-<a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+<a href="/#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
 <a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

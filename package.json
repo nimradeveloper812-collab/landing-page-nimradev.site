@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "check": "node scripts/verify-site.mjs",
-    "check:live": "node scripts/verify-site.mjs --live"
+    "check:live": "node scripts/verify-site.mjs --live",
+    "seo": "node scripts/search-metadata.mjs"
   }
 }

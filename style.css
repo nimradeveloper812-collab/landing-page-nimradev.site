@@ -341,3 +341,9 @@ article .social a:hover{color:#193ba3}
   #findings summary span{display:block;float:none;padding-left:18px}
   .check-panel input{padding:8px;font-size:13px}
 }
+
+.paste-panel{margin:12px 0 18px;padding:12px 16px;border:1px solid #c4d1ea;background:white;border-radius:8px}
+.paste-panel summary{cursor:pointer;font-size:16px;font-weight:600;color:#204ab5}
+.paste-panel label{display:block;margin-top:14px;font-size:15px}
+#pasted-source{font:15px/1.5 Consolas,monospace;resize:vertical}
+#planner,#weighted,#page-lookup{scroll-margin:20px}

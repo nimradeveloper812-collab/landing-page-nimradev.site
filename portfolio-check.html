@@ -4,39 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Portfolio HTML checker · Links, images and headings | NimraDev</title>
-<meta name="description" content="Review a saved HTML portfolio locally for broken anchors, missing alt attributes, device-only paths and more. Save a free text report without uploading your file.">
+<title>Free HTML Checker for Portfolio Links and Images | NimraDev</title>
+<meta name="description" content="Paste HTML or choose a file to check broken section links, duplicate IDs, missing alt attributes and local paths. Download a report. No upload or login needed.">
 <meta name="google-adsense-account" content="ca-pub-4933513982054789">
 <link rel="canonical" href="https://nimradev.site/portfolio-check.html">
 <link rel="icon" href="favicon.svg">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="style.css">
+<!-- Search metadata -->
+<meta property="og:site_name" content="NimraDev">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nimradev.site/portfolio-check.html">
+<meta property="og:title" content="Free HTML Checker for Portfolio Links and Images | NimraDev">
+<meta property="og:description" content="Paste HTML or choose a file to check broken section links, duplicate IDs, missing alt attributes and local paths. Download a report. No upload or login needed.">
+<meta property="og:image" content="https://nimradev.site/previews/portfolio-check.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portfolio HTML checker · NimraDev">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://nimradev.site/#website",
+      "name": "NimraDev",
+      "url": "https://nimradev.site/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nimradev.site/portfolio-check.html#page",
+      "url": "https://nimradev.site/portfolio-check.html",
+      "name": "Free HTML Checker for Portfolio Links and Images | NimraDev",
+      "description": "Paste HTML or choose a file to check broken section links, duplicate IDs, missing alt attributes and local paths. Download a report. No upload or login needed.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://nimradev.site/#website"
+      },
+      "mainEntity": {
+        "@type": "WebApplication",
+        "name": "Portfolio HTML checker",
+        "url": "https://nimradev.site/portfolio-check.html",
+        "description": "Paste HTML or choose a file to check broken section links, duplicate IDs, missing alt attributes and local paths. Download a report. No upload or login needed.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "@id": "https://nimradev.site/about.html#nimra",
+          "name": "Nimra",
+          "url": "https://nimradev.site/about.html"
+        }
+      }
+    }
+  ]
+}
+</script>
+<!-- End search metadata -->
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
 <header><nav>
-<a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
+<a class="logo" href="/"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
 <button class="menu" aria-controls="links" aria-expanded="false" hidden>Menu <svg width="18" height="16" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M0 4H18M0 12H18"/></svg></button>
 <div id="links">
-<a class="home" href="index.html" >Home</a>
-<a href="index.html#projects">Projects</a>
+<a class="home" href="/" >Home</a>
+<a href="/#projects">Projects</a>
 <a href="portfolio-check.html" aria-current="page">HTML checker</a>
-<a class="guide-link" href="index.html#guides">Guides</a>
-<a class="exp" href="index.html#experience">Experience</a>
+<a class="guide-link" href="/#guides">Guides</a>
+<a class="exp" href="/#experience">Experience</a>
 <a href="about.html">About</a>
 </div>
 <a class="button dark" href="contact.html">Get in touch <b>↗</b></a>
 </nav></header>
-<script src="navigation.js"></script>
+<script defer src="navigation.js"></script>
 <main id="content"><article class="reading">
 <div class="label">Developer tools</div>
 <h1>Portfolio HTML checker</h1>
-<p>Check your exported portfolio before you send it with a job application. Find broken section links, images with no alt attribute and paths that work only on your computer.</p>
+<p>Paste the source of your HTML page or choose a saved file before sharing your portfolio. Find broken section links, images with no alt attribute and paths that work only on your computer.</p>
 <section id="sample" class="check-panel" aria-label="Check a portfolio">
 <div id="checker-controls" hidden>
 <label for="portfolio-file">Choose a saved HTML page</label>
 <p id="file-note">One UTF-8 file, .html or .htm, up to 5 MiB and 30,000 tags. The check runs on your device. Nothing is uploaded.</p>
 <input type="file" id="portfolio-file" accept=".html,.htm,text/html" aria-describedby="file-note">
+<details class="paste-panel">
+<summary>Or paste HTML code</summary>
+<label for="pasted-source">Page source</label>
+<textarea id="pasted-source" autocomplete="off" spellcheck="false" autocapitalize="off" rows="6" placeholder="&lt;!doctype html&gt;…"></textarea>
+<button id="check-paste" type="button">Check pasted HTML</button>
+</details>
 <div class="check-actions">
 <button id="try-sample" type="button">Try the example</button>
 <button id="clear-check" type="button" class="outline" hidden>Clear report</button>
@@ -79,7 +137,7 @@
 <script src="portfolio-check.js" defer></script>
 </article></main>
 <footer><span>© 2026 NimraDev</span>
-<a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+<a href="/#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
 <a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

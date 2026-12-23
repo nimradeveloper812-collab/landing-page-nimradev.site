@@ -3,35 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How to count and page filtered results in ASP.NET Core | NimraDev</title>
-<meta name="description" content="Follow a store query from 47 matching items to a page of 12, and test what happens when a shopper narrows the search.">
+<title>EF Core Pagination with Count, Skip and Take | NimraDev</title>
+<meta name="description" content="Build filtered pagination in ASP.NET Core with CountAsync, Skip and Take. Test empty results and old page numbers with a working example.">
 <meta name="google-adsense-account" content="ca-pub-4933513982054789">
 <link rel="canonical" href="https://nimradev.site/catalog-pagination.html">
 <link rel="icon" href="favicon.svg">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="style.css">
+<!-- Search metadata -->
+<meta property="og:site_name" content="NimraDev">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nimradev.site/catalog-pagination.html">
+<meta property="og:title" content="EF Core Pagination with Count, Skip and Take | NimraDev">
+<meta property="og:description" content="Build filtered pagination in ASP.NET Core with CountAsync, Skip and Take. Test empty results and old page numbers with a working example.">
+<meta property="og:image" content="https://nimradev.site/previews/catalog-pagination.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Filtered pagination in ASP.NET Core with EF Core · NimraDev">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://nimradev.site/#website",
+      "name": "NimraDev",
+      "url": "https://nimradev.site/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nimradev.site/catalog-pagination.html#page",
+      "url": "https://nimradev.site/catalog-pagination.html",
+      "name": "EF Core Pagination with Count, Skip and Take | NimraDev",
+      "description": "Build filtered pagination in ASP.NET Core with CountAsync, Skip and Take. Test empty results and old page numbers with a working example.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://nimradev.site/#website"
+      },
+      "mainEntity": {
+        "@id": "https://nimradev.site/catalog-pagination.html#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://nimradev.site/catalog-pagination.html#article",
+      "mainEntityOfPage": {
+        "@id": "https://nimradev.site/catalog-pagination.html#page"
+      },
+      "headline": "Filtered pagination in ASP.NET Core with EF Core",
+      "description": "Build filtered pagination in ASP.NET Core with CountAsync, Skip and Take. Test empty results and old page numbers with a working example.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://nimradev.site/about.html#nimra",
+        "name": "Nimra",
+        "url": "https://nimradev.site/about.html"
+      },
+      "image": "https://nimradev.site/previews/catalog-pagination.jpg",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-23",
+      "inLanguage": "en",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
+<!-- End search metadata -->
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
 <header><nav>
-<a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
+<a class="logo" href="/"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
 <button class="menu" aria-controls="links" aria-expanded="false" hidden>Menu <svg width="18" height="16" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M0 4H18M0 12H18"/></svg></button>
 <div id="links">
-<a class="home" href="index.html" >Home</a>
-<a href="index.html#projects">Projects</a>
+<a class="home" href="/" >Home</a>
+<a href="/#projects">Projects</a>
 <a href="portfolio-check.html">HTML checker</a>
-<a class="guide-link" href="index.html#guides">Guides</a>
-<a class="exp" href="index.html#experience">Experience</a>
+<a class="guide-link" href="/#guides">Guides</a>
+<a class="exp" href="/#experience">Experience</a>
 <a href="about.html">About</a>
 </div>
 <a class="button dark" href="contact.html">Get in touch <b>↗</b></a>
 </nav></header>
-<script src="navigation.js"></script>
+<script defer src="navigation.js"></script>
 <main id="content"><article class="reading">
-<a href="index.html#guides">← All guides</a>
-<h1>How to count and page filtered results in ASP.NET Core</h1>
+<a href="/#guides">← All guides</a>
+<h1>Filtered pagination in ASP.NET Core with EF Core</h1>
 <p class="byline">By <a href="about.html">Nimra</a> · Updated December 23, 2026</p>
 <p>In my ASP.NET Core store, a shopper can combine category, price, size and colour filters. The product list needs two different answers from the same search. How many items match, and which items belong on the current page?</p>
+<p>Apply the filters once, call <code>CountAsync()</code> before paging, then sort and use <code>Skip</code> and <code>Take</code>. <a href="#paging">Test a page number</a> against a changing catalogue.</p>
 <h2>Why the count comes first</h2>
 <p>Imagine 47 products match a filter and each page shows 12 products. Page three skips 24 rows and displays items 25 through 36. If the interface counted that page alone, it would report 12 results and hide the fourth page.</p>
 <p>The controller passes a filter model to the product service. The repository applies the filters to an Entity Framework Core query. Here is a simplified version of the paging step for a low-to-high price sort.</p>
@@ -67,13 +128,12 @@ page = Math.Clamp(page, 1, Math.Max(1, pageCount));</code></pre>
 <ul><li><strong>Zero matches.</strong> Show an empty state with a way to clear filters. Avoid displaying “page 1 of 0”.</li><li><strong>Exactly 12 matches.</strong> Check that the next link disappears.</li><li><strong>13 matches.</strong> Page two should contain just the final product. Going back should retain the filters.</li><li><strong>Equal prices.</strong> Place equal-priced products around the page boundary and compare their IDs before and after reloading.</li></ul>
 <p>Offset paging makes numbered pages easy to implement. For a frequently changing catalogue, a new product added between two requests can still move a result across a page boundary. A stable sort resolves ties, but it cannot freeze a changing dataset.</p>
 <h2>Related guides</h2>
-<p><a href="saved-enquiry.html">How a saved list handles catalogue changes</a></p>
-<p><a href="gpa-guide.html">How credit hours affect your GPA</a></p>
-<p><a href="pdf-guide.html">A page plan for merging assignment PDFs</a></p>
+<p><a href="article-search.html">Compare two ways to match search terms</a></p>
+<p><a href="saved-enquiry.html">Refresh a saved shopping list after a price change</a></p>
 <p>Found an issue? <a href="contact.html">Send a correction</a>.</p>
 </article></main>
 <footer><span>© 2026 NimraDev</span>
-<a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+<a href="/#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
 <a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

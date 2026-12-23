@@ -101,7 +101,9 @@ const reset = document.querySelector('#clear-check')
 let revision = 0
 let exportText = ''
 
-function clearCheck() {
+const pasted = document.getElementById('pasted-source')
+function clearCheck(keepSource = false) {
+  if (!keepSource) pasted.value = ''
   revision++
   picker.value = ''
   results.replaceChildren()
@@ -155,6 +157,20 @@ function showCheck(source, name) {
   report.hidden = false
   reset.hidden = false
 }
+
+document.getElementById('check-paste').addEventListener('click', () => {
+  clearCheck(true)
+  reset.hidden = false
+  if (new Blob([pasted.value]).size > 5 * 1024 * 1024) {
+    statusLine.textContent = 'Paste up to 5 MiB of HTML.'
+    return
+  }
+  showCheck(pasted.value, 'Pasted source')
+})
+pasted.addEventListener('input', () => {
+  clearCheck(true)
+  reset.hidden = !pasted.value
+})
 
 function runSample() {
   clearCheck()

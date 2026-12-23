@@ -3,34 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A page plan for merging assignment PDFs | NimraDev</title>
-<meta name="description" content="Build a page map before you merge a cover sheet, report and appendix. Check the finished file against the plan.">
+<title>PDF Page Number Calculator for Merged Files | NimraDev</title>
+<meta name="description" content="Calculate page ranges for a cover, report and appendix. Find the original page in a merged PDF or convert a source page to its new number without uploading a file.">
 <meta name="google-adsense-account" content="ca-pub-4933513982054789">
 <link rel="canonical" href="https://nimradev.site/pdf-guide.html">
 <link rel="icon" href="favicon.svg">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="style.css">
+<!-- Search metadata -->
+<meta property="og:site_name" content="NimraDev">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nimradev.site/pdf-guide.html">
+<meta property="og:title" content="PDF Page Number Calculator for Merged Files | NimraDev">
+<meta property="og:description" content="Calculate page ranges for a cover, report and appendix. Find the original page in a merged PDF or convert a source page to its new number without uploading a file.">
+<meta property="og:image" content="https://nimradev.site/previews/pdf-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PDF page number calculator for merged files · NimraDev">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://nimradev.site/#website",
+      "name": "NimraDev",
+      "url": "https://nimradev.site/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nimradev.site/pdf-guide.html#page",
+      "url": "https://nimradev.site/pdf-guide.html",
+      "name": "PDF Page Number Calculator for Merged Files | NimraDev",
+      "description": "Calculate page ranges for a cover, report and appendix. Find the original page in a merged PDF or convert a source page to its new number without uploading a file.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://nimradev.site/#website"
+      },
+      "mainEntity": {
+        "@id": "https://nimradev.site/pdf-guide.html#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://nimradev.site/pdf-guide.html#article",
+      "mainEntityOfPage": {
+        "@id": "https://nimradev.site/pdf-guide.html#page"
+      },
+      "headline": "PDF page number calculator for merged files",
+      "description": "Calculate page ranges for a cover, report and appendix. Find the original page in a merged PDF or convert a source page to its new number without uploading a file.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://nimradev.site/about.html#nimra",
+        "name": "Nimra",
+        "url": "https://nimradev.site/about.html"
+      },
+      "image": "https://nimradev.site/previews/pdf-guide.jpg",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-23",
+      "inLanguage": "en",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
+<!-- End search metadata -->
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
 <header><nav>
-<a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
+<a class="logo" href="/"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
 <button class="menu" aria-controls="links" aria-expanded="false" hidden>Menu <svg width="18" height="16" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M0 4H18M0 12H18"/></svg></button>
 <div id="links">
-<a class="home" href="index.html" >Home</a>
-<a href="index.html#projects">Projects</a>
+<a class="home" href="/" >Home</a>
+<a href="/#projects">Projects</a>
 <a href="portfolio-check.html">HTML checker</a>
-<a class="guide-link" href="index.html#guides">Guides</a>
-<a class="exp" href="index.html#experience">Experience</a>
+<a class="guide-link" href="/#guides">Guides</a>
+<a class="exp" href="/#experience">Experience</a>
 <a href="about.html">About</a>
 </div>
 <a class="button dark" href="contact.html">Get in touch <b>↗</b></a>
 </nav></header>
-<script src="navigation.js"></script>
+<script defer src="navigation.js"></script>
 <main id="content"><article class="reading">
-<a href="index.html#guides">← All guides</a>
-<h1>A page plan for merging assignment PDFs</h1>
-<p class="byline">By <a href="about.html">Nimra</a> · Updated December 14, 2026</p>
+<a href="/#guides">← All guides</a>
+<h1>PDF page number calculator for merged files</h1>
+<p class="byline">By <a href="about.html">Nimra</a> · Updated December 23, 2026</p>
+<p><a href="#planner">Plan the page ranges</a> before merging your files, or <a href="#page-lookup">look up one page</a> to find its original position.</p>
 <p>A merged file can have the correct page count and still be wrong. If a cover sheet appears after the report, a quick glance at the last page will miss the problem. I check the first page of each section against a map made before merging.</p>
 <h2>Build a page map</h2>
 <p>Start with the page counts shown in your PDF reader. The title page counts, even when the printed numbering starts later. With a one-page cover, an eight-page report and two pages of evidence, the appendix should start on page 10.</p>
@@ -39,6 +100,18 @@
 <output aria-live="polite"></output>
 </div><script src="examples.js" defer></script>
 <p>Set the cover or appendix to zero if the document has no separate file for that section. The planner uses only the numbers you enter. It never opens a document.</p>
+<h2>Find a page in the merged PDF</h2>
+<p>Use the physical page position displayed by your PDF viewer. For example, to replace page 10 of the combined file, subtract the cover and report lengths. With the example above, 10 − 1 − 8 = 1. Open the first page of the appendix to make the correction.</p>
+<div id="page-lookup" class="example lab" hidden>
+<h3>Page number lookup</h3>
+<p>Uses the page counts in the <a href="#planner">page map above</a>.</p>
+<div class="fields">
+<label>Page belongs to<select id="origin"><option value="merged">Merged PDF</option><option value="0">Cover file</option><option value="1">Report file</option><option value="2">Appendix file</option></select></label>
+<label>Page number<input type="number" min="1" max="29997" step="1" value="10" id="position" required></label>
+</div>
+<output for="origin position" aria-live="polite"></output>
+</div>
+<p>If the report starts with two unnumbered pages, printed page 1 is the third physical page of that file. Choose “Report file” and enter 3. With a single cover, you should land on page 4 in the merged PDF.</p>
 <h2>Keep the source order predictable</h2>
 <p>I keep the originals in a separate folder and label the working copies 01-cover.pdf, 02-report.pdf and 03-appendix.pdf. In <a href="https://pdfora.nimradev.site/">PDFora</a>, choose the merge tool and check the displayed order before starting. Numbering the filenames makes mistakes easier to spot, but the order in the tool is what matters.</p>
 <p>The browser merge routine in PDFora creates an empty document, reads each source in sequence, and copies its pages by index. It then saves the combined document. This is why the order of files matters and why a progress indicator can pause near the end while the output is being assembled.</p>
@@ -47,12 +120,12 @@
 <h2>When a scan is too large</h2>
 <p>Check which source file accounts for most of the size. If an appendix contains large photos, try reducing that copy first so the text and diagrams in the report stay untouched. A local merge needs browser memory for the files and output. If a large job stalls, work from smaller sources and keep the originals.</p>
 <h2>Related guides</h2>
-<p><a href="gpa-guide.html">How credit hours affect your GPA</a></p>
-<p><a href="catalog-pagination.html">How to count and page filtered results in ASP.NET Core</a></p>
+<p><a href="portfolio-export.html">Estimate the size of embedded images in a portfolio</a></p>
+<p><a href="gpa-guide.html">Calculate a weighted CGPA after this semester</a></p>
 <p>Found an issue? <a href="contact.html">Send a correction</a>.</p>
 </article></main>
 <footer><span>© 2026 NimraDev</span>
-<a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+<a href="/#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
 <a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
