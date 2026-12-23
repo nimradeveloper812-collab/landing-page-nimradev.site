@@ -28,6 +28,12 @@
 <script src="navigation.js"></script>
 <main id="content"><article><h1>Get in touch</h1>
 <p>Have a project in mind or feedback on a tool? Write to <a href="mailto:nimra.developer.8122005@gmail.com">nimra.developer.8122005@gmail.com</a> or draft an email below.</p>
+<section id="project-brief" class="brief-help">
+<h2>What to include in a project brief</h2>
+<p>Describe one task someone should be able to finish. Include who uses it, what they start with and how they know the task succeeded.</p>
+<p>For example, a shop owner might need a customer to select three items on a phone and send a single enquiry. A useful test is whether all three items remain on the list after the customer changes categories.</p>
+<p>Mention any existing website, required devices and launch date. Leave out passwords and private customer details.</p>
+</section>
 <form id="contact-form" onsubmit="handleContactSubmit(event)">
                 <div>
                     <div>
@@ -56,6 +62,7 @@
                 </div>
 
                 <div>
+                    <p class="byline">Review the draft in your email app before sending. <a href="privacy-policy.html">How your information is used</a></p>
                     <button type="submit">
                         Open email app &rarr;
                     </button>
@@ -66,7 +73,7 @@
 function handleContactSubmit(e) {
   e.preventDefault()
   const value = id => document.getElementById(id).value.trim()
-  const subject = value('subject-category') + ' from ' + value('user-name')
+  const subject = document.getElementById('subject-category').selectedOptions[0].textContent + ' from ' + value('user-name')
   const body = value('user-message') + '\n\nReply to ' + value('user-email')
   document.getElementById('form-feedback').textContent = 'Send the draft in your email app. If it does not open, use the address above.'
   location.href = 'mailto:nimra.developer.8122005@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)

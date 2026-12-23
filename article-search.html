@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why an article search for graph finds photography | NimraDev</title>
+<meta name="description" content="Compare substring and whole-word search in a working NimLearn example. Try reversed terms, partial words and tags across three sample articles.">
+<meta name="google-adsense-account" content="ca-pub-4933513982054789">
+<link rel="canonical" href="https://nimradev.site/article-search.html">
+<link rel="icon" href="favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header><nav>
+<a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M1 30V2h7l17 18V2h8v28h-7L9 12v18Z"/></svg>NimraDev</a>
+<button class="menu" aria-controls="links" aria-expanded="false" hidden>Menu <svg width="18" height="16" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M0 4H18M0 12H18"/></svg></button>
+<div id="links">
+<a class="home" href="index.html" >Home</a>
+<a href="index.html#projects">Projects</a>
+<a class="guide-link" aria-current="true" href="index.html#guides">Guides</a>
+<a class="exp" href="index.html#experience">Experience</a>
+<a href="about.html">About</a>
+</div>
+<a class="button dark" href="contact.html">Get in touch <b>↗</b></a>
+</nav></header>
+<script src="navigation.js"></script>
+<main id="content"><article class="reading">
+<a href="index.html#guides">← All guides</a>
+<h1>Why does a search for “graph” find photography?</h1>
+<p class="byline">NimLearn · Project notes by <a href="about.html">Nimra</a> · 23 December 2026</p>
+<p>A student types “graph” into the search box on a learning site. The first result explains a graph data structure. The second is about photography. Both contain the same five letters. Only one is likely to help with a programming assignment.</p>
+<p>This example comes from a design choice in <a href="https://nimlearn.nimradev.site/">NimLearn</a>. Its article search trims the query, ignores case and looks for a continuous string in a title, excerpt, category or individual tag. It can find part of a word quickly, but it has no way to know what the student meant.</p>
+<h2>Compare two search rules</h2>
+<p>Try <strong>graph</strong>, <strong>graph paths</strong> and <strong>paths graph</strong> below. The exercise uses three sample articles. The first set of results follows the NimLearn rule. The second tries a different approach by checking for each word separately across the same fields.</p>
+<div id="search-lab" class="example lab" hidden>
+<h3>Search a sample library</h3>
+<label for="sample-query">Words to look for</label>
+<input id="sample-query" type="search" value="graph" maxlength="80" autocomplete="off" aria-describedby="sample-note">
+<p id="sample-note">Try a query or choose an example. This searches the three records on this page.</p>
+<div class="queries"><button type="button">graph</button><button type="button">graph paths</button><button type="button">paths graph</button></div>
+<div class="match-list" aria-live="polite" aria-atomic="true">
+<div><h4>Continuous text</h4><ul id="phrases"></ul></div>
+<div><h4>All words</h4><ul id="words"></ul></div>
+</div>
+</div>
+<h2>Trace the matches by hand</h2>
+<ul>
+<li><strong>Graph paths in a maze.</strong> Both “graph” and “graph paths” appear in the title. Reversing the words loses the phrase match.</li>
+<li><strong>Photography basics.</strong> The sequence <code>graph</code> occurs inside <code>photography</code>. Looking only at whole words removes this match.</li>
+<li><strong>Finding short paths.</strong> The title contains “paths” and a tag contains “graph”. A two-word query cannot match a single field as a phrase, yet both words describe the article.</li>
+</ul>
+<p>For “graph”, the first rule finds three articles and the second finds two. For “graph paths”, the first finds one and the second still finds two. Reverse the words and the phrase search drops to zero. A useful test checks the titles or stable article IDs as well as the counts so a false match cannot silently replace a relevant article.</p>
+<h2>Keep the original fields separate</h2>
+<p>Joining a title and its tags into a single string before checking a phrase can produce a phrase nobody wrote. A title ending in “graph” followed by a tag called “paths” would look like a match for “graph paths”. Check each field independently when exact word order matters.</p>
+<pre><code>const phrase = input.trim().toLowerCase()
+const match = phrase.length &gt; 0 &amp;&amp; fields.some(field =&gt;
+  field.toLowerCase().includes(phrase)
+)</code></pre>
+<p>The empty check matters. Every string includes the empty string. Without a guard, clearing the box could return the entire library just when the reader expects the suggestions to disappear.</p>
+<h2>Which behaviour fits the reader?</h2>
+<p>A student partway through typing “photo” benefits from finding “photography” immediately. The all-words rule misses it. On the other hand, someone pasting keywords from an assignment may expect “paths graph” and “graph paths” to return the same materials.</p>
+<p>The comparison here splits text at punctuation and spaces. A programming library needs extra care with terms like C# and C++. Removing those symbols would make both look like C. Before replacing the search rule, build a small test list with partial words, language names, reversed terms, whitespace and a query with no results.</p>
+<script src="search-example.js" defer></script>
+<h2>Related reading</h2>
+<p><a href="catalog-pagination.html">Count and page filtered catalogue results</a></p>
+<p>Found an issue? <a href="contact.html">Send a correction</a>.</p>
+</article></main>
+<footer><span>© 2026 NimraDev</span>
+<a href="index.html#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
