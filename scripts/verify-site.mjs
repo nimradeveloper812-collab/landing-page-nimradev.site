@@ -75,12 +75,17 @@ if (process.argv.includes('--live')) {
       }
     }
   }
-  const paths = [...pageList,...readdirSync('.').filter(file => /^google[a-f0-9]+\.html$/.test(file)),'ads.txt','robots.txt','sitemap.xml','style.css','navigation.js','examples.js','search-example.js','portfolio-check.js']
+  const paths = [...pageList,...readdirSync('.').filter(file => /^google[a-f0-9]+\.html$/.test(file)),'ads.txt','robots.txt','sitemap.xml','stack.svg','favicon.svg','style.css','navigation.js','examples.js','search-example.js','portfolio-check.js']
   for (const path of paths) {
     const res = await get(pageUrl(path))
     assert.equal(res.status,200,path)
     assert(!/noindex/i.test(res.headers.get('x-robots-tag') || ''),path)
     assert((await res.text()).replace(/\r\n/g,'\n') === text(path),'Deployed content differs for ' + path)
+  }
+  for (const path of ['fonts/inter-latin-wght-normal.woff2','og-image.png','Nimra-Resume.pdf']) {
+    const response = await get(pageUrl(path))
+    assert.equal(response.status,200,path)
+    assert(readFileSync(path).equals(Buffer.from(await response.arrayBuffer())),path)
   }
   for (const file of readdirSync('previews').filter(name=>name.endsWith('.jpg'))) {
     const path = 'previews/' + file
