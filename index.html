@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081326">
 <title>NimraDev | .NET Developer Portfolio &amp; Free Web Tools</title>
 <meta name="description" content="Explore Nimra’s web and mobile projects, check a portfolio for broken HTML links, and try hands-on guides to GPA, PDF merging and ASP.NET Core.">
 <meta name="google-adsense-account" content="ca-pub-4933513982054789">
@@ -20,7 +21,7 @@
 <meta property="og:image" content="https://nimradev.site/previews/index.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Full-Stack .NET Developer. · NimraDev">
+<meta property="og:image:alt" content="Full-stack .NET Developer. · NimraDev">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -55,17 +56,17 @@
 </script>
 <!-- End search metadata -->
 </head>
-<body id="top">
+<body id="top" class="home-page">
 <a class="skip" href="#content">Skip to content</a>
-<header><nav>
+<header><nav aria-label="Main">
 <a class="logo" href="/"><svg viewBox="0 0 40 36" aria-hidden="true" fill="currentColor"><path d="M0 34V4a2 2 0 0 1 2-2h7l23 32h-9L8 13v21Z"/><path d="M15 2h9l8 11V2h8v30a2 2 0 0 1-2 2h-1Z"/></svg>NimraDev</a>
 <button class="menu" aria-controls="links" aria-expanded="false" hidden>Menu <svg width="18" height="16" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M0 4H18M0 12H18"/></svg></button>
 <div id="links">
 <a class="home" href="/" aria-current="page">Home</a>
 <a href="#projects">Projects</a>
+<a class="exp" href="#experience">Experience</a>
 <a class="guide-link" href="#guides">Guides</a>
 <a href="portfolio-check.html">HTML checker</a>
-<a class="exp" href="#experience">Experience</a>
 <a href="about.html" >About</a>
 </div>
 <a class="button dark" href="contact.html">Get in touch <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -74,9 +75,9 @@
 <main id="content">
 <section class="hero">
 <div class="intro">
-<div class="label">Hi, I’m Nimra</div>
-<h1>Full-Stack <br><span>.NET</span> Developer<span>.</span></h1>
-<p>I build web and mobile applications with C#, ASP.NET Core, and .NET MAUI.</p>
+<div class="greeting">Hi, I’m Nimra</div>
+<h1>Full-stack <br><span>.NET Developer.</span></h1>
+<p>I use C# to build web applications with ASP.NET Core and mobile apps with .NET MAUI.</p>
 <div class="actions">
 <a class="button" href="#projects">View projects <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
 <a class="button outline" href="Nimra-Resume.pdf" download>Download CV <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
@@ -87,7 +88,7 @@
 <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg> Gujranwala, Pakistan</span>
 </div>
 </div>
-<div class="visual"><img src="stack.svg" width="620" height="510" fetchpriority="high" alt=""></div>
+<div class="visual" aria-hidden="true"><img src="stack.svg" width="620" height="510" fetchpriority="high" alt=""></div>
 </section>
 <section id="projects" aria-labelledby="projects-title">
 <div class="section-head">
@@ -108,31 +109,52 @@
 <a class="card project-5" target="_blank" rel="noopener noreferrer" href="https://devfolio-craft.nimradev.site/">
 <div class="preview"><div class="browser"><i></i><img src="project-5.jpg" alt="" width="1280" height="800" loading="lazy"></div></div>
 <div class="details"><small><span class="status">Live</span>Portfolio builder</small><h4>Devfolio <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg><span class="sr-only"> (opens in a new tab)</span></h4>
-<p>Choose a template, preview your portfolio on mobile and export a single HTML file to host anywhere.</p></div></a>
-<div class="project-links"><a href="portfolio-export.html">Try the image size calculator →</a>
+<p>A portfolio builder that packages the design and images into a single HTML file you can publish on any host.</p>
+<span class="tech">JavaScript · Canvas API · Node.js</span>
+</div></a>
+<div class="project-links">
+<details class="decision"><summary>Build notes<span class="sr-only"> for Devfolio</span></summary>
+<p>A full-resolution photo can make a one-page portfolio hard to share. The editor resizes large images to a maximum of 1,300 pixels on the longest side before embedding them. The export includes the stylesheet so the layout travels with the file.</p></details>
+<a href="portfolio-export.html">Explore the export process <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
 </div>
 </div>
 <div class="project-row">
 <a class="card project-0" target="_blank" rel="noopener noreferrer" href="https://pdfora.nimradev.site/">
 <div class="preview"><div class="browser"><i></i><img src="project-0.jpg" alt="" width="1280" height="800" loading="lazy"></div></div>
 <div class="details"><small><span class="status">Live</span>Document tools</small><h4>PDFora <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg><span class="sr-only"> (opens in a new tab)</span></h4>
-<p>Merge PDFs in the browser, extract specific pages or compress a document before submission.</p></div></a>
-<div class="project-links"><a href="pdf-guide.html">Plan your PDF merge →</a>
+<p>A PDF workspace for previewing, reordering and rotating pages before merging documents in the browser.</p>
+<span class="tech">React · PDF.js · pdf-lib</span>
+</div></a>
+<div class="project-links">
+<details class="decision"><summary>Build notes<span class="sr-only"> for PDFora</span></summary>
+<p>PDF.js renders previews while pdf-lib copies pages into the final document. Keeping the page order separate from the original files lets someone rearrange a report and its appendix without editing the originals.</p></details>
+<a href="pdf-guide.html">Try the page planner <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
 </div>
 </div>
 <div class="project-row" id="learning">
 <a class="card project-3" target="_blank" rel="noopener noreferrer" href="https://nimlearn.nimradev.site/">
 <div class="preview"><div class="browser"><i></i><img src="project-2.jpg" alt="" width="1280" height="800" loading="lazy"></div></div>
 <div class="details"><small><span class="status">Live</span>Learning platform</small><h4>NimLearn <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg><span class="sr-only"> (opens in a new tab)</span></h4>
-<p>Explore programming, artificial intelligence and computer science articles organised by topic.</p></div></a>
-<div class="project-links"><a href="article-search.html">Compare two search methods →</a></div>
+<p>A learning platform where students can search programming and AI articles by title, topic, excerpt or tag.</p>
+<span class="tech">JavaScript · HTML · CSS</span>
+</div></a>
+<div class="project-links">
+<details class="decision"><summary>Build notes<span class="sr-only"> for NimLearn</span></summary>
+<p>The search checks a phrase against several fields, ignoring case and surrounding spaces. A partial match helps readers find a word as they type, but searching for “graph” can also bring up “photography”. The interactive comparison shows when matching whole words works better.</p></details>
+<a href="article-search.html">Compare search methods <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+</div>
 </div>
 <div class="project-row">
 <a class="card project-4" target="_blank" rel="noopener noreferrer" href="https://punjab-university-gpa-cgpa-calculator.nimradev.site/">
 <div class="preview"><div class="browser"><i></i><img src="project-1.jpg" alt="" width="1280" height="800" loading="lazy"></div></div>
 <div class="details"><small><span class="status">Live</span>Student tools</small><h4>PU GPA Calculator <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg><span class="sr-only"> (opens in a new tab)</span></h4>
-<p>Estimate semester GPA and cumulative CGPA using course credits and Punjab University’s grading scale.</p></div></a>
-<div class="project-links"><a href="gpa-guide.html">See how credits affect GPA →</a>
+<p>A grade calculator for Punjab University students who want to see how a course affects their semester and cumulative GPA.</p>
+<span class="tech">JavaScript · HTML · CSS</span>
+</div></a>
+<div class="project-links">
+<details class="decision"><summary>Build notes<span class="sr-only"> for PU GPA Calculator</span></summary>
+<p>The semester and target-grade calculators use one grading scale. Separating grade thresholds from the credit calculation keeps both tools consistent. A lab and a theory course can carry the same grade but have different effects on the total.</p></details>
+<a href="gpa-guide.html">Try a weighted GPA example <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
 </div>
 </div></div>
 </section>
@@ -142,15 +164,27 @@
 <a class="card project-2" target="_blank" rel="noopener noreferrer" href="https://www.mbaccessories.store/">
 <div class="preview"><div class="browser"><i></i><img src="project-4.jpg" alt="" width="1280" height="800" loading="lazy"></div></div>
 <div class="details"><small><span class="status">Delivered</span>E-commerce</small><h4>MB Accessories <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg><span class="sr-only"> (opens in a new tab)</span></h4>
-<p>Browse mobile accessories by category and save several items for a single enquiry with a Gujranwala retailer.</p></div></a>
-<div class="project-links"><a href="saved-enquiry.html">Try the saved list demo →</a></div>
+<p>A mobile catalogue for a Gujranwala retailer. Shoppers can save accessories across categories and send one enquiry.</p>
+<span class="tech">JavaScript · Tailwind CSS · Web Storage</span>
+</div></a>
+<div class="project-links">
+<details class="decision"><summary>Build notes<span class="sr-only"> for MB Accessories</span></summary>
+<p>A saved list can go out of date between visits. When the shopper returns, the storefront matches saved product IDs to the current catalogue. That keeps current prices in the enquiry and leaves out products the shop no longer lists.</p></details>
+<a href="saved-enquiry.html">Test a price change <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+</div>
 </div>
 <div class="project-row">
 <a class="card project-1" target="_blank" rel="noopener noreferrer" href="https://nimradevlabs.nimradev.site/">
 <div class="preview"><div class="browser"><i></i><img src="project-3.jpg" alt="" width="1280" height="800" loading="lazy"></div></div>
 <div class="details"><small><span class="status">Delivered</span>Business website</small><h4>NimraDev Labs <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg><span class="sr-only"> (opens in a new tab)</span></h4>
-<p>Compare development services and request a consultation through a software studio website.</p></div></a>
-<div class="project-links"><a href="contact.html#project-brief">Prepare a project brief →</a></div>
+<p>A software studio website that connects service descriptions and portfolio examples to a consultation request.</p>
+<span class="tech">React · React Router · Tailwind CSS</span>
+</div></a>
+<div class="project-links">
+<details class="decision"><summary>Build notes<span class="sr-only"> for NimraDev Labs</span></summary>
+<p>Each service, portfolio and contact section has a dedicated route. A prospective client can share the relevant page with a colleague and move to the consultation form through the same navigation on desktop and mobile.</p></details>
+<a href="contact.html#project-brief">Plan a project brief <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+</div>
 </div></div>
 </section>
 <section class="collection" id="in-progress">
@@ -159,7 +193,7 @@
 <div>
 <small>In progress</small>
 <h4>Voice Assistant Agent</h4>
-<p>I’m building a voice assistant that takes spoken requests and responds in natural language. My focus is on making follow-up questions feel like part of the same conversation.</p>
+<p>I’m building a voice assistant that keeps track of context across spoken requests. A follow-up like “What about tomorrow?” should make sense without repeating the first question.</p>
 </div>
 <svg viewBox="0 0 300 140" aria-hidden="true" fill="none">
 <defs><linearGradient id="sound"><stop stop-color="#98bafb"/><stop offset=".5" stop-color="#2455dc"/><stop offset="1" stop-color="#7293ed"/></linearGradient></defs>
@@ -196,6 +230,27 @@
 </section>
 </div>
 </section>
+<section id="experience" aria-labelledby="experience-title">
+<div class="background-intro">
+<h2 id="experience-title">Experience &amp; education</h2>
+<p>My work spans responsive interfaces, database design and web APIs.</p>
+<a class="button outline" href="Nimra-Resume.pdf" download>Download CV <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+</div>
+<div class="timeline">
+<div class="role"><i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v2"/></svg></i><div>
+<h3>Decode Labs</h3><strong>Full Stack Developer Intern</strong>
+<p>I built responsive interfaces, worked on database schemas and implemented asynchronous endpoints for creating and updating records. I also took part in pull request reviews.</p>
+</div></div>
+<div class="role"><i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v2"/></svg></i><div>
+<h3>Developers Hub Corporation</h3><strong>Full Stack Developer Intern</strong>
+<p>I moved from frontend to full-stack development. I turned wireframes into responsive pages, tested accessibility across devices and collaborated on features through GitHub.</p>
+</div></div>
+<div class="role"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M1 9 12 4 23 9 12 14ZM6 11.5V17Q12 22 18 17V11.5M22 10v8"/></svg></i><div>
+<h3>University of the Punjab</h3><strong>BS Computer Science (Honors) · 2023–2027</strong>
+<p>At the Gujranwala campus, I built course enrolment, library and inventory systems using the Repository and Unit of Work patterns.</p>
+</div></div>
+</div>
+</section>
 <section id="guides">
 <h2>Tools &amp; guides</h2>
 <div class="hero-tool" aria-label="Featured tool" role="region">
@@ -205,7 +260,7 @@
 <div class="tool-links"><a class="button" href="portfolio-check.html">Check my HTML <b aria-hidden="true">→</b></a><a href="portfolio-check.html#sample">See an example</a></div>
 </div>
 <div class="code-sample" aria-hidden="true"><code>&lt;a href=<em>"#work"</em>&gt;Work&lt;/a&gt;</code><code>&lt;section id=<strong>"projects"</strong>&gt;</code>
-<span>Different names. This link misses its section.</span></div>
+<span>The link points to #work, but the section uses #projects.</span></div>
 </div>
 <div class="guide-list">
 <a href="article-search.html"><i><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></i><small>NimLearn · Case study</small><h3>Why does a search for “graph” find photography?</h3><p>Compare partial text with whole words. Try switching the order of two words to see which results disappear.</p><span>Try the search →</span></a>
@@ -218,16 +273,7 @@
 <a href="catalog-pagination.html"><i><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16"/></svg></i><small>.NET · Guide</small><h3>Filtered pagination in ASP.NET Core with EF Core</h3><p>Change the number of matching products and test what happens to an old bookmark when the last page disappears.</p><span>Read guide →</span></a>
 </div>
 </section>
-<section id="experience">
-<h2>Experience &amp; education</h2>
-<div class="role"><h3>Decode Labs</h3><div><strong>Full Stack Developer Intern</strong>
-<p>I worked on responsive interfaces, database schemas and asynchronous endpoints for creating, retrieving and updating records.</p></div></div>
-<div class="role"><h3>Developers Hub Corporation</h3><div><strong>Full Stack Developer Intern</strong>
-<p>I joined as a frontend intern and moved into full-stack development. I translated wireframes into responsive pages and tested accessibility across devices.</p></div></div>
-<div class="role"><h3>University of the Punjab</h3><div><strong>BS Computer Science (Honors) · 2023–2027</strong>
-<p>At the Gujranwala campus, I’ve built course enrollment, library management and inventory systems using the Repository and Unit of Work patterns.</p></div></div>
-</section>
-<section class="cta"><div><h2>Let’s work together</h2><p>Have a project in mind or an opening on your team?</p></div><a class="button" href="contact.html">Get in touch <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></section>
+<section class="cta"><div><h2>Let’s work together</h2><p>Tell me about your project, the team or the role you’re hiring for.</p></div><a class="button" href="contact.html">Get in touch <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></section>
 </main>
 <footer><span>© 2026 NimraDev</span>
 <a href="/#guides">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>

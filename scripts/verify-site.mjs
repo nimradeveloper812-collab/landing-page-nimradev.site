@@ -58,6 +58,9 @@ for (const [file, html] of pages) {
   }
   linked.set(file,targets)
 }
+const home = pages.get('index.html')
+assert.equal((home.match(/class="decision"/g) || []).length, (home.match(/class="card project-/g) || []).length, 'Every project card should include build notes')
+assert(pages.get('contact.html').includes('src="contact.js"'), 'Missing contact draft script')
 const reached = new Set(['index.html'])
 for (const page of reached) for (const target of linked.get(page)) reached.add(target)
 assert.equal(reached.size,pages.size,'Unlinked content page')
@@ -75,7 +78,7 @@ if (process.argv.includes('--live')) {
       }
     }
   }
-  const paths = [...pageList,...readdirSync('.').filter(file => /^google[a-f0-9]+\.html$/.test(file)),'ads.txt','robots.txt','sitemap.xml','stack.svg','favicon.svg','style.css','navigation.js','examples.js','search-example.js','portfolio-check.js']
+  const paths = [...pageList,...readdirSync('.').filter(file => /^google[a-f0-9]+\.html$/.test(file)),'ads.txt','robots.txt','sitemap.xml','stack.svg','favicon.svg','style.css','site.webmanifest','navigation.js','contact.js','examples.js','search-example.js','portfolio-check.js']
   for (const path of paths) {
     const res = await get(pageUrl(path))
     assert.equal(res.status,200,path)
